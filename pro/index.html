@@ -1,978 +1,703 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>河北高考志愿 · 本科批 96 志愿填报清单</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>河北高考志愿 · 本科批 96 志愿清单</title>
 <style>
-/* ============ 设计令牌 ============ */
 :root{
-  --bg:#05070f;
-  --panel:rgba(255,255,255,.045);
-  --panel-hover:rgba(255,255,255,.075);
-  --border:rgba(255,255,255,.10);
-  --border-strong:rgba(255,255,255,.18);
-  --txt:#eef2ff;
-  --txt2:#b6bfd8;
-  --txt3:#8b94b4;
-  --acc1:#22d3ee;
-  --acc2:#818cf8;
-  --amber:#fbbf24;
-  --sky:#38bdf8;
-  --mint:#4ade80;
-  --deep:#10b981;
-  --danger:#f87171;
-  --glow-acc:0 0 22px rgba(34,211,238,.28);
-  --radius:18px;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Consolas,monospace;
+  --bg:#f4f6fb; --card:#ffffff; --ink:#0f172a; --ink2:#4b5563; --ink3:#9aa4b2;
+  --line:#e6eaf2; --line2:#eef1f7;
+  --brand:#2563eb; --brand-d:#1d4ed8;
+  --chong:#f59e0b; --wen:#2563eb; --bao:#10b981; --abs:#0d9488;
+  --warn-bg:#fff8ec; --warn-line:#f6c98a;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+  --r:16px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
 body{
-  background:var(--bg);
-  color:var(--txt);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  line-height:1.6;
-  min-height:100vh;
+  background:var(--bg); color:var(--ink);
+  font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
+  padding-bottom:88px;
 }
-/* 深空背景：径向渐变 + 网格 */
-body::before{
-  content:"";position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(900px 520px at 12% -6%, rgba(34,211,238,.14), transparent 60%),
-    radial-gradient(1000px 640px at 96% 4%, rgba(129,140,248,.13), transparent 62%),
-    radial-gradient(760px 560px at 50% 112%, rgba(16,185,129,.08), transparent 60%),
-    linear-gradient(180deg,#070b16 0%, #05070f 46%, #06080f 100%);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(148,163,214,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148,163,214,.05) 1px, transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
-}
-
-/* ============ 布局 ============ */
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 72px}
-.glass{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-weight:700}
+button{font-family:inherit}
+a{color:var(--brand)}
 
 /* ============ 顶栏 ============ */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(6,9,18,.82);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
+.top{
+  position:sticky; top:0; z-index:30;
+  background:linear-gradient(100deg,#0a1322 0%,#0e2136 55%,#0b1c2e 100%);
+  color:#e8f0fb; border-bottom:1px solid rgba(255,255,255,.06);
 }
-.topbar-inner{
-  max-width:1080px;margin:0 auto;padding:10px 16px;
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+.top-in{
+  max-width:1040px; margin:0 auto; padding:10px 16px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.5px;white-space:nowrap}
-.brand .logo{
-  width:26px;height:26px;border-radius:8px;flex:none;
-  background:linear-gradient(135deg,var(--acc1),var(--acc2));
-  box-shadow:var(--glow-acc);
-  display:grid;place-items:center;font-size:13px;color:#061018;font-weight:900;
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:.3px;white-space:nowrap}
+.brand i{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#22d3ee,#3b82f6); color:#04121f; font-style:normal;
+  font-weight:900; font-size:15px;
 }
-.brand small{display:block;font-size:11px;color:var(--txt3);font-weight:400;letter-spacing:1px}
-.seg{
-  display:flex;gap:4px;padding:4px;border-radius:12px;
-  background:rgba(255,255,255,.05);border:1px solid var(--border);
-}
+.brand small{display:block;font-weight:400;font-size:11px;color:#8fa6c4;letter-spacing:.4px}
+.picker{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.seg{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}
 .seg button{
-  appearance:none;border:0;cursor:pointer;color:var(--txt2);
-  background:transparent;padding:7px 16px;border-radius:9px;font-size:14px;font-weight:600;
-  transition:all .18s;
+  border:0;background:transparent;color:#c2d3ea;padding:7px 15px;border-radius:8px;
+  font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s;
 }
-.seg button:hover{color:var(--txt)}
-.seg button.on{
-  color:#051018;font-weight:800;
-  background:linear-gradient(135deg,var(--acc1),var(--acc2));
-  box-shadow:0 0 16px rgba(34,211,238,.4);
+.seg button:hover{color:#fff}
+.seg button.on{background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04121f;font-weight:800;box-shadow:0 0 14px rgba(34,211,238,.35)}
+#score-input{
+  width:104px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#fff;font-size:17px;font-weight:700;
+  padding:0 10px;text-align:center;font-variant-numeric:tabular-nums;outline:none;
 }
-.top-progress{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.top-progress .bar{width:110px;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
-.top-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--mint));transition:width .3s}
-.top-progress span{font-size:12.5px;color:var(--txt2)}
-.top-progress b{color:var(--txt);font-variant-numeric:tabular-nums}
-.score-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.score-form input{height:40px;width:132px;border-radius:10px;border:1px solid var(--border-strong);
-  background:rgba(255,255,255,.06);color:var(--txt);font-size:17px;font-weight:800;padding:0 12px;
-  font-variant-numeric:tabular-nums;outline:none}
-.score-form input::placeholder{font-weight:500;font-size:14px;color:var(--txt3)}
-.score-form input:focus{border-color:var(--acc1);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-.score-form .btn{height:40px;padding:0 14px;font-size:14px}
-.band-note{margin:10px 2px 0;font-size:13px;color:var(--txt2);line-height:1.6}
-.band-note b{color:var(--acc1)}
-.band-warn{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-radius:14px;
-  padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.7;color:var(--txt)}
-@media (max-width:640px){
-  .score-form{width:100%}
-  .score-form input{flex:1 1 96px;width:auto;min-width:96px}
-  .topbar-inner{flex-wrap:wrap;row-gap:8px}
+#score-input::placeholder{color:#8ea3bf;font-weight:500;font-size:13px}
+#score-input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+.go{
+  height:38px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04121f;font-size:14px;font-weight:800;
 }
+.go:active{transform:translateY(1px)}
+.progress-line{height:3px;background:rgba(255,255,255,.07)}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#10b981);transition:width .3s}
 
-/* ============ 英雄区 ============ */
-.hero{position:relative;padding:44px 0 10px}
-.overline{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:12.5px;letter-spacing:2px;color:var(--acc1);font-weight:700;
-  text-transform:uppercase;
+/* ============ 容器 ============ */
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.note{font-size:13px;color:var(--ink2);margin:0 2px 12px;min-height:18px}
+.note b{color:var(--brand)}
+
+/* ============ 结论区 ============ */
+.hero{padding:20px 20px 18px;margin-bottom:14px}
+.hero-top{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.hero-label{font-size:13px;color:var(--ink3);font-weight:600;letter-spacing:.4px}
+.score-num{
+  font-size:64px;line-height:1;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
 }
-.overline::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--acc1))}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:16px}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.score-card{padding:30px 30px 26px;position:relative;overflow:hidden}
-.score-card::after{
-  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(140deg, rgba(34,211,238,.16), transparent 42%, rgba(129,140,248,.14));
-  mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
-  mask-composite:exclude;-webkit-mask-composite:xor;
-  padding:1px;
-}
-.score-label{font-size:14px;color:var(--txt2);letter-spacing:1px}
-.score-big{
-  font-size:clamp(72px,13vw,120px);font-weight:900;line-height:1.04;letter-spacing:-2px;
-  background:linear-gradient(120deg,#e8fbff 8%,var(--acc1) 42%,var(--acc2) 88%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 26px rgba(34,211,238,.35));
-}
-.score-big .unit{font-size:.32em;font-weight:700;letter-spacing:2px;background:none;-webkit-text-fill-color:var(--txt2)}
+.score-num span{font-size:22px;font-weight:700;margin-left:4px;-webkit-text-fill-color:#64748b}
 .verdict{
-  display:inline-flex;align-items:center;gap:9px;margin-top:14px;
-  padding:9px 16px;border-radius:99px;font-size:15.5px;font-weight:800;letter-spacing:.5px;
-  border:1px solid rgba(74,222,128,.4);
-  background:rgba(74,222,128,.1);
-  color:#7ff0b0;
-  box-shadow:0 0 20px rgba(74,222,128,.15) inset, 0 0 14px rgba(74,222,128,.12);
+  display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;
+  padding:7px 13px;border-radius:999px;background:#eefbff;color:#0b6a86;border:1px solid #c8ecf7;
+  margin-bottom:6px;
 }
-.verdict.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1);color:#fca5a5;box-shadow:0 0 20px rgba(248,113,113,.16) inset}
-.verdict .dot{width:8px;height:8px;border-radius:99px;background:currentColor;box-shadow:0 0 8px currentColor}
-.side-card{padding:24px 26px;display:flex;flex-direction:column;gap:16px}
-.side-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.side-row .k{font-size:13px;color:var(--txt3);letter-spacing:1px;min-width:76px}
-.side-row .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.3px}
-.side-row .v small{font-size:13px;color:var(--txt2);font-weight:500;margin-left:6px}
-.ok-badges{display:flex;gap:8px;flex-wrap:wrap}
-.ok-badge{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
-  font-size:12.5px;font-weight:700;border:1px solid var(--border-strong);color:var(--txt2);
-}
-.ok-badge.good{color:#7ff0b0;border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.07)}
-.ok-badge.warn{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
+.verdict.ok{background:#ecfdf5;color:#047857;border-color:#c6f1de}
+.verdict.bad{background:#fef2f2;color:#b91c1c;border-color:#f9d2d2}
+.hero-sub{font-size:13.5px;color:var(--ink2);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:#f8fafc;border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+.stat .k{font-size:12px;color:var(--ink3);display:block}
+.stat .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.stat .v small{font-size:12px;font-weight:600;color:var(--ink3);margin-left:3px}
 
-/* 分层分布条 */
-.dist{margin-top:26px;padding:22px 24px}
-.dist-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:6px}
-.dist-head h2{font-size:16px;letter-spacing:.5px}
-.dist-head .sub{font-size:12.5px;color:var(--txt3)}
-.bar-track{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:rgba(0,0,0,.3)}
-.bar-track .seg{flex:none;height:100%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#061018;overflow:hidden;white-space:nowrap;min-width:0;line-height:1;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
-.legend .it{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--txt2)}
-.legend .it b{color:var(--txt);font-variant-numeric:tabular-nums}
-.legend .sw{width:11px;height:11px;border-radius:4px;flex:none}
-.legend .rng{color:var(--txt3);font-size:12px}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{
-  appearance:none;cursor:pointer;border:1px solid var(--border-strong);
-  background:rgba(255,255,255,.05);color:var(--txt);
-  padding:11px 20px;border-radius:12px;font-size:14.5px;font-weight:700;
-  transition:all .18s;display:inline-flex;align-items:center;gap:8px;
+/* ============ 分层 ============ */
+.dist{padding:16px 20px;margin-bottom:14px}
+.dist h2{font-size:15px}
+.dist .sub{font-size:12.5px;color:var(--ink3);font-weight:400;margin-top:3px}
+.bar{display:flex;height:26px;border-radius:9px;overflow:hidden;margin:12px 0 10px;border:1px solid var(--line2);background:#f1f5f9}
+.bar .seg{
+  flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:#08131f;
+  overflow:hidden;white-space:nowrap;min-width:0;line-height:1;cursor:pointer;
 }
-.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
-.btn.primary{
-  background:linear-gradient(135deg,var(--acc1),var(--acc2));
-  border-color:transparent;color:#051018;font-weight:800;
-  box-shadow:0 0 20px rgba(34,211,238,.3);
-}
-.btn.primary:hover{box-shadow:0 0 30px rgba(34,211,238,.5);transform:translateY(-1px)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--ink2)}
+.legend .it{display:flex;align-items:center;gap:6px}
+.legend .sw{width:10px;height:10px;border-radius:3px}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
 
-/* ============ 速览小卡 ============ */
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-@media(max-width:860px){.quick{grid-template-columns:repeat(2,1fr)}}
-.quick .q{padding:16px 18px;display:flex;flex-direction:column;gap:3px}
-.quick .q .k{font-size:12px;color:var(--txt3);letter-spacing:1px}
-.quick .q .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
-.quick .q .v small{font-size:12.5px;color:var(--txt2);font-weight:500;margin-left:4px}
-.quick .q .s{font-size:11.5px;color:var(--txt3)}
-
-/* ============ 控制条 ============ */
-.controls{
-  position:sticky;top:58px;z-index:40;margin-top:18px;
-  background:rgba(6,9,18,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--border);border-radius:16px;
-  padding:12px 14px;display:flex;flex-direction:column;gap:10px;
-}
-@media(max-width:760px){.controls{position:static}}
-.controls-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto}
+/* ============ 工具条 ============ */
+.controls{margin:18px 0 10px;display:flex;flex-direction:column;gap:10px}
+.c-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
 .chip{
-  appearance:none;cursor:pointer;border:1px solid var(--border);
-  background:transparent;color:var(--txt2);
-  padding:7px 13px;border-radius:99px;font-size:13.5px;font-weight:700;
-  transition:all .15s;white-space:nowrap;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;
+  padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;
 }
-.chip:hover{color:var(--txt);border-color:var(--border-strong)}
-.chip.on{color:#061018;background:var(--txt);border-color:var(--txt)}
-.chip .n{opacity:.62;font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}
-.searchbox{position:relative;flex:0 1 240px;min-width:150px}
-.searchbox input{
-  width:100%;appearance:none;border:1px solid var(--border);border-radius:11px;
-  background:rgba(255,255,255,.05);color:var(--txt);
-  padding:9px 13px 9px 34px;font-size:14px;outline:none;transition:border .15s;
+.chip .n{font-variant-numeric:tabular-nums;color:var(--ink3);font-weight:700}
+.chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.chip.on .n{color:#94a3b8}
+#q{
+  flex:1 1 180px;height:40px;border-radius:10px;border:1px solid var(--line);
+  padding:0 12px;font-size:14.5px;outline:none;background:#fff;color:var(--ink);
 }
-.searchbox input::placeholder{color:var(--txt3)}
-.searchbox input:focus{border-color:var(--acc1);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
-.searchbox .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--txt3);font-size:15px}
-.progress-strip{display:flex;align-items:center;gap:12px}
-.progress-strip .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.progress-strip .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--mint));transition:width .35s;box-shadow:0 0 10px rgba(74,222,128,.5)}
-.progress-strip .lbl{font-size:13px;color:var(--txt2);white-space:nowrap}
-.progress-strip .lbl b{color:var(--txt);font-variant-numeric:tabular-nums}
+#q:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.btn{
+  height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.btn:hover{border-color:#cbd5e1}
+.list-head{display:flex;align-items:baseline;gap:10px;margin:14px 2px 8px}
+.list-head h2{font-size:16px}
+.list-head span{font-size:12.5px;color:var(--ink3)}
 
 /* ============ 清单 ============ */
-.list-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px;flex-wrap:wrap;gap:8px}
-.list-head h2{font-size:19px;letter-spacing:.5px}
-.list-head .hint{font-size:12.5px;color:var(--txt3)}
 #list{display:flex;flex-direction:column;gap:10px}
-.row{
-  display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;
-  padding:13px 16px;cursor:pointer;position:relative;
-  transition:background .15s,border-color .15s,transform .15s;
-  border-left:3px solid transparent;
-}
-.row:hover{background:var(--panel-hover);border-color:var(--border-strong)}
-.row.open{background:var(--panel-hover);border-color:var(--border-strong)}
-.row.done{opacity:.72}
-.row.done .row-title{color:var(--txt2)}
-.chk{flex:none;display:grid;place-items:center;cursor:pointer}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.row:hover{border-color:#cfd8e6}
+.row.done{background:#f8fffb;border-color:#c9eedd}
+.row-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.chk{flex:none;display:grid;place-items:center;width:26px;height:26px;cursor:pointer}
 .chk input{
-  appearance:none;width:21px;height:21px;border-radius:7px;border:1.5px solid rgba(255,255,255,.28);
-  cursor:pointer;display:grid;place-items:center;transition:all .15s;background:rgba(255,255,255,.04);
+  appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;
+  border:1.5px solid #c7d2e0;background:#fff;cursor:pointer;position:relative;margin:0;
 }
-.chk input::after{content:"✓";font-size:13px;font-weight:900;color:#04121a;opacity:0;transform:scale(.4);transition:all .12s}
-.chk input:checked{background:linear-gradient(135deg,var(--mint),var(--deep));border-color:transparent;box-shadow:0 0 12px rgba(74,222,128,.45)}
-.chk input:checked::after{opacity:1;transform:scale(1)}
-.slot{
-  flex:none;width:34px;text-align:center;font-size:12px;color:var(--txt3);
-  font-family:var(--mono);
+.chk input:checked{background:var(--bao);border-color:var(--bao)}
+.chk input:checked::after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;
 }
-.slot b{display:block;font-size:17px;color:var(--txt2);font-weight:800}
-.row-main{flex:1 1 250px;min-width:0}
-.row-title{font-size:16.5px;font-weight:750;letter-spacing:.2px;line-height:1.35}
-.row-title .major{color:var(--acc1)}
-.row-sub{font-size:12.5px;color:var(--txt3);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
-.row-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.row-meta .code-note{flex:0 0 100%;font-size:11.5px;line-height:1.45;color:var(--amber);margin-top:-2px}
-.code-btn{
-  appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
-  font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:.5px;
-  color:#9ff1ff;background:rgba(34,211,238,.09);
-  border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:7px 12px;
-  transition:all .15s;white-space:nowrap;
+.slot{flex:none;width:30px;text-align:center;font-size:13px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.title{flex:1 1 auto;min-width:0}
+.t1{font-size:15.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.t1 em{color:var(--ink3);font-style:normal;margin:0 3px}
+.t2{font-size:12.5px;color:var(--ink3);margin-top:3px;overflow-wrap:anywhere}
+.t2 b{color:var(--ink2);font-weight:600}
+.right{flex:none;display:flex;align-items:center;gap:8px}
+.code{
+  border:1px dashed #c3d3ea;background:#f3f8ff;color:#1d4ed8;border-radius:9px;
+  padding:7px 10px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+  font-variant-numeric:tabular-nums;letter-spacing:.2px;
 }
-.code-btn:hover{background:rgba(34,211,238,.18);box-shadow:0 0 14px rgba(34,211,238,.3)}
-.code-btn .cp{font-size:11px;opacity:.65;font-weight:600;letter-spacing:0}
-.code-btn.copied{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.55);color:#7ff0b0;box-shadow:0 0 14px rgba(74,222,128,.3)}
+.code:hover{background:#e6f1ff}
+.code.copied{background:#0f172a;color:#fff;border-color:#0f172a;border-style:solid}
+.code small{display:block;font-size:10px;font-weight:600;opacity:.75;letter-spacing:0}
 .tag{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;
-  font-size:12.5px;font-weight:800;white-space:nowrap;border:1px solid;
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;
+  padding:5px 9px;border-radius:8px;white-space:nowrap;
 }
-.tag .d{width:7px;height:7px;border-radius:99px;background:currentColor}
-.tag.chong{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
-.tag.wen{color:var(--sky);border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)}
-.tag.bao{color:var(--mint);border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08)}
-.tag.absolute_bao{color:#6ee7b7;border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.1)}
-.ref{font-size:12.5px;color:var(--txt3);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ref b{color:var(--txt2);font-weight:700}
-.conf{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--txt3);white-space:nowrap}
-.conf .d{width:6px;height:6px;border-radius:99px}
-.conf.high .d{background:var(--mint);box-shadow:0 0 6px var(--mint)}
-.conf.medium .d{background:var(--amber)}
-.conf.low .d{background:var(--danger)}
-.charter-flag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.charter-flag.hard{color:#fca5a5}
-.charter-flag.no_hard{color:#94a3b8}
-.charter-flag.uncovered{color:var(--amber)}
-.chev{flex:none;color:var(--txt3);font-size:12px;transition:transform .2s;user-select:none}
-.row.open .chev{transform:rotate(180deg);color:var(--acc1)}
-.row.open{border-left-color:var(--acc1)}
+.tag.chong{background:#fff5e6;color:#b45309}
+.tag.wen{background:#eef4ff;color:#1d4ed8}
+.tag.bao{background:#e9fbf3;color:#047857}
+.tag.absolute_bao{background:#e6f7f5;color:#0f766e}
+.flag{font-size:12px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:4px 7px;white-space:nowrap}
+.chev{color:var(--ink3);font-size:12px;transition:transform .15s}
+.row.open .chev{transform:rotate(180deg)}
+.row-body{display:none;padding:2px 14px 16px 44px;border-top:1px dashed var(--line2);margin-top:2px}
+.row.open .row-body{display:block}
+.dblock{margin-top:12px}
+.dblock h4{margin:0 0 6px;font-size:13px;color:var(--ink2);font-weight:800}
+.reason{font-size:13px;color:var(--ink2);line-height:1.72;background:#f8fafc;border-radius:10px;padding:10px 12px}
+.ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ul li{font-size:13px;line-height:1.66;display:flex;gap:7px;color:var(--ink2)}
+.ul li.hard{color:#7f1d1d;background:#fef2f2;border:1px solid #fbd5d5;border-radius:9px;padding:8px 10px}
+.ul li.risk{color:#92400e}
+.cat{font-weight:800;margin-right:6px}
 
-/* 展开详情 */
-.row-detail{flex:1 1 100%;display:none;padding:14px 16px 4px;margin:2px -6px -6px;border-top:1px dashed var(--border)}
-.row.open .row-detail{display:block}
-.detail-block{margin-bottom:13px}
-.detail-block h4{
-  font-size:12px;letter-spacing:1.5px;color:var(--txt3);font-weight:700;
-  display:flex;align-items:center;gap:7px;margin-bottom:7px;
-}
-.reason-text{
-  font-size:14px;color:var(--txt2);line-height:1.85;
-  background:rgba(0,0,0,.22);border:1px solid var(--border);
-  border-radius:12px;padding:13px 15px;
-}
-.note-list{list-style:none;display:flex;flex-direction:column;gap:6px}
-.note-list li{
-  font-size:13.5px;color:var(--txt2);padding:8px 12px;border-radius:10px;
-  background:rgba(0,0,0,.2);border:1px solid var(--border);
-  display:flex;gap:8px;align-items:flex-start;
-}
-.note-list li .ic{flex:none;font-size:13px}
-.note-list li.risk{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.05)}
-.note-list li.risk .ic{color:var(--amber)}
-.note-list li.info .ic{color:var(--acc1)}
-.note-list li.hard{
-  border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.06);
-  border-left:3px solid var(--danger);
-}
-.note-list li.hard .ic{color:var(--danger)}
-.note-list li .named{
-  display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:#04121a;
-  background:var(--danger);padding:2px 8px;border-radius:99px;
-}
-.charter-cat{display:inline-block;font-size:11.5px;color:var(--txt3);border:1px solid var(--border);padding:1px 8px;border-radius:99px;margin-right:6px;white-space:nowrap}
+/* ============ 披露 ============ */
+.disclose{padding:18px 20px;margin-top:20px}
+.disclose h2{font-size:15px;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dcard{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.dcard h3{font-size:13.5px;margin-bottom:6px}
+.dcard p{font-size:12.8px;color:var(--ink2);line-height:1.7;margin:0}
+.meter{height:7px;border-radius:99px;background:#e8eef7;overflow:hidden;margin:6px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#059669)}
+table.acc{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+table.acc th,table.acc td{border-bottom:1px solid var(--line2);padding:5px 4px;text-align:left}
+table.acc th{color:var(--ink3);font-weight:600}
+.foot{margin-top:16px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.8}
 
-/* ============ 声明区 ============ */
-.disclose{margin-top:34px;padding:26px 26px 22px}
-.disclose h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.disclose h2::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--acc1),var(--acc2))}
-.disclose-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(max-width:760px){.disclose-grid{grid-template-columns:1fr}}
-.dis-card{
-  border:1px solid var(--border);border-radius:14px;padding:15px 17px;
-  background:rgba(0,0,0,.2);
+/* ============ 底部进度 ============ */
+.bar-bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:9px 16px;display:flex;align-items:center;gap:12px;
+  padding-bottom:calc(9px + env(safe-area-inset-bottom));
 }
-.dis-card h3{font-size:14px;margin-bottom:7px;display:flex;gap:8px;align-items:center}
-.dis-card p,.dis-card li{font-size:13.5px;color:var(--txt2);line-height:1.75}
-.dis-card ul{list-style:none;margin-top:4px}
-.dis-card ul li{padding-left:16px;position:relative}
-.dis-card ul li::before{content:"·";position:absolute;left:4px;color:var(--acc1)}
-.dis-card.warn-card{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.05)}
-.dis-card.warn-card h3{color:var(--amber)}
-.dis-card.danger-card{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.05)}
-.dis-card.danger-card h3{color:var(--danger)}
-.meter{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:9px 0 7px}
-.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--acc2))}
-.acc-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
-.acc-table th,.acc-table td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--border);color:var(--txt2);font-variant-numeric:tabular-nums}
-.acc-table th{color:var(--txt3);font-weight:600;font-size:12px}
-.acc-table td b{color:var(--txt)}
-.foot{margin-top:30px;text-align:center;font-size:12px;color:var(--txt3);line-height:1.9}
-.foot .sep{color:var(--txt3);opacity:.5;margin:0 8px}
+.bar-bottom .txt{font-size:13px;color:var(--ink2);white-space:nowrap}
+.bar-bottom .txt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar-bottom .track{flex:1;height:8px;border-radius:99px;background:#e8eef7;overflow:hidden}
+.bar-bottom .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#059669);transition:width .3s}
+.bar-bottom .pct{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
-/* ============ 动效 ============ */
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.fade{animation:fadeUp .5s ease both}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.75;color:#7c4a03}
+.warnbox b{color:#92400e}
+.empty{text-align:center;color:var(--ink3);padding:40px 16px;font-size:14px}
+
+/* ============ 手机 ============ */
+@media (max-width:720px){
+  .wrap{padding:14px 12px 40px}
+  .top-in{padding:9px 12px;gap:10px}
+  .brand small{display:none}
+  .picker{width:100%;margin-left:0}
+  #score-input{flex:1 1 90px;width:auto;min-width:88px}
+  .go{flex:none}
+  .hero{padding:16px 15px}
+  .score-num{font-size:52px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dist{padding:14px 15px}
+  .row-head{padding:11px 12px;gap:8px;flex-wrap:wrap}
+  .slot{width:22px}
+  .right{order:3;width:100%;justify-content:space-between;padding-left:34px}
+  .row-body{padding:2px 12px 14px 12px}
+  .disclose{padding:15px 14px}
 }
-::selection{background:rgba(34,211,238,.3)}
 
-/* ============ 打印样式 ============ */
-.print-only{display:none}
+/* ============ 打印 ============ */
 @media print{
-  body{background:#fff;color:#111}
-  body::before,body::after{display:none}
-  .topbar,.controls,.cta-row,.no-print{display:none!important}
+  body{background:#fff;padding:0;font-size:12px}
+  .top,.controls,.bar-bottom,.note,.chev,.chk,.btn,.bar-bottom{display:none!important}
+  .card,.row{box-shadow:none;border-color:#ccc}
+  .row{page-break-inside:avoid}
+  .row-body{display:none!important}
+  .cover-title{display:block!important}
   .wrap{max-width:none;padding:0}
-  .glass{background:#fff;border:1px solid #bbb;backdrop-filter:none;border-radius:6px;box-shadow:none}
-  .score-card::after{display:none}
-  .score-big{background:none;color:#111;-webkit-text-fill-color:#111;filter:none;font-size:46px}
-  .verdict{background:#fff;border:1.5px solid #333;color:#111;box-shadow:none}
-  .bar-track .seg{color:#111;border:1px solid #888}
-  .quick .q .v,.side-row .v{font-size:18px}
-  .row{break-inside:avoid;page-break-inside:avoid;border-left:0;opacity:1}
-  .row:hover,.row.open{background:#fff}
-  .row-detail{display:none!important}
-  .code-btn{background:#fff;border:1.5px solid #333;color:#111;box-shadow:none}
-  .tag{border:1px solid #555;background:#fff;color:#111}
-  .row-title .major{color:#111}
-  .ref,.row-sub{color:#444}
-  .print-only{display:block}
-  .print-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:14px}
-  .print-head h1{font-size:22px}
-  .print-head .meta{font-size:13px;margin-top:4px}
-  .print-head .meta b{font-size:15px}
-  .print-note{font-size:11px;color:#333;border:1px dashed #999;padding:8px 10px;margin:10px 0;line-height:1.7}
-  .disclose{display:none}
-  .foot{margin-top:16px;color:#333}
-  .list-head h2{font-size:16px}
-  a{color:#111;text-decoration:none}
-  @page{margin:12mm}
+  .t1{font-size:12.5px}
+  .tag,.code{border:0;background:none!important;color:#000!important;padding:0}
+  .code small{display:none!important}
+  .row-head{padding:2px 0;gap:6px;flex-wrap:wrap}
+  .right{width:100%;justify-content:flex-start;gap:8px;order:3;padding-left:26px}
+  .row{border-radius:0;border-left:0;border-right:0}
+  .list-head h2,.list-head span{display:none}
 }
+.cover-title{display:none;font-size:17px;margin:0 0 14px}
 </style>
 </head>
 <body>
 
-<!-- ============ 顶栏 ============ -->
-<header class="topbar">
-  <div class="topbar-inner">
+<header class="top">
+  <div class="top-in">
     <div class="brand">
-      <span class="logo">冀</span>
-      <span>河北高考志愿<small>本科批 · 96 平行志愿 · 无调剂</small></span>
+      <i>冀</i>
+      <span>河北高考志愿<small>本科批 · 96 个「专业(类)+学校」平行志愿 · 无专业调剂</small></span>
     </div>
-    <form class="score-form" id="score-form" autocomplete="off">
-      <span class="seg" id="subj-tabs" role="tablist" aria-label="科类"></span>
-      <input id="score-input" type="number" inputmode="numeric" min="0" max="750" step="1" placeholder="输入你的分数" aria-label="高考分数">
-      <button class="btn primary" type="submit">看我的 96 条</button>
+    <form class="picker" id="score-form" autocomplete="off">
+      <div class="seg" id="subj-tabs" role="tablist" aria-label="科类"></div>
+      <input id="score-input" type="number" inputmode="numeric" min="0" max="750" step="1" placeholder="输入分数" aria-label="高考分数">
+      <button class="go" type="submit">查看</button>
     </form>
-    <div class="top-progress" id="top-progress">
-      <span>已录 <b id="tp-n">0</b>/<b id="tp-total">96</b></span>
-      <span class="bar"><i id="tp-bar" style="width:0%"></i></span>
-    </div>
   </div>
+  <div class="progress-line"><i id="tp-bar"></i></div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
 
-  <!-- ============ 打印抬头 ============ -->
-  <div class="print-only print-head">
-    <h1>河北高考 · 本科批 96 志愿填报清单</h1>
-    <div class="meta" id="print-meta"></div>
-    <div class="print-note">
-      提示：① 填报前必须对照当年招生章程逐校核对（选科 / 体检 / 单科 / 语种）；② 本清单不印招生计划数，官方系统填报以当年公布计划为准；③ 本清单为预生成静态数据，不按分数实时重算；④ 章程未采集的学校需自行查询章程原文。
-    </div>
-  </div>
+  <h1 class="cover-title" id="cover-title">河北高考 · 本科批 96 志愿清单</h1>
+  <div class="note" id="band-note"></div>
 
-  <!-- ============ 英雄区 ============ -->
-  <section class="hero fade">
-    <span class="overline">HEBEI GAOKAO · VOLUNTEER PLAN</span>
-    <div class="hero-grid">
-      <div class="glass score-card" id="score-card"></div>
-      <div class="glass side-card" id="side-card"></div>
-    </div>
-    <div class="band-note" id="band-note"></div>
-    <div class="glass dist" id="dist-card"></div>
-  </section>
-
-  <!-- ============ 速览 ============ -->
-  <section class="quick fade" id="quick"></section>
-
-  <!-- ============ 控制条 ============ -->
-  <section class="controls no-print" id="controls">
-    <div class="controls-row">
-      <div class="chips" id="layer-chips"></div>
-      <div class="searchbox">
-        <span class="icon">⌕</span>
-        <input type="search" id="q" placeholder="搜索学校 / 专业 / 代号" aria-label="搜索">
+  <section class="card hero" id="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label" id="hero-label"></div>
+        <div class="score-num" id="hero-score">—</div>
       </div>
-      <button class="btn" id="btn-expand" title="展开 / 收起全部">全部展开</button>
-      <button class="btn" id="btn-print">打印清单</button>
+      <div>
+        <div class="verdict" id="hero-verdict"></div>
+        <div class="hero-sub" id="hero-sub"></div>
+      </div>
     </div>
-    <div class="progress-strip">
-      <span class="lbl">录入进度 <b id="pg-n">0/96</b> · <b id="pg-pct">0%</b></span>
-      <div class="bar"><i id="pg-bar"></i></div>
-      <span class="lbl" id="pg-left"></span>
+    <div class="stats" id="hero-stats"></div>
+  </section>
+
+  <section class="card dist" id="dist-card"></section>
+
+  <section class="controls" id="controls">
+    <div class="c-row">
+      <div class="chips" id="layer-chips"></div>
+    </div>
+    <div class="c-row">
+      <input id="q" type="search" placeholder="搜学校 / 专业 / 代号" aria-label="搜索">
+      <button class="btn" id="btn-expand" type="button">全部展开</button>
+      <button class="btn" id="btn-print" type="button">打印</button>
     </div>
   </section>
 
-  <!-- ============ 清单 ============ -->
   <div class="list-head">
     <h2 id="list-title">志愿清单</h2>
-    <span class="hint" id="list-hint"></span>
+    <span id="list-hint"></span>
   </div>
   <main id="list"></main>
 
-  <!-- ============ 声明区 ============ -->
-  <section class="glass disclose fade" id="disclose"></section>
-
+  <section class="card disclose" id="disclose"></section>
   <footer class="foot" id="foot"></footer>
+</main>
+
+<div class="bar-bottom" id="bar-bottom">
+  <span class="txt">已录 <b id="tp-n">0</b>/<b id="tp-total">96</b></span>
+  <span class="track"><i id="pg-bar"></i></span>
+  <span class="pct" id="pg-pct">0%</span>
 </div>
 
-<noscript><div style="padding:40px;text-align:center;font-size:16px">本页面需要启用 JavaScript 才能显示志愿清单。</div></noscript>
+<noscript><div style="padding:40px;text-align:center">本页面需要启用 JavaScript。</div></noscript>
 
 <script src="bands.js"></script>
 <script>
 (function(){
 'use strict';
 
-/* ============ 数据读取：按分数取档 + 按需加载 ============ */
-/* 全部 91 个分数档（物理 443–682 / 历史 483–652，5 分一档）都在官方站点上，
-   这里只加载用户分数命中的那一档（bands.js 里的窗口表 + 一次 fetch）。 */
 var B = window.__BANDS__ || {};
 var BYS = B.by_subject || {};
 var BANDS = B.bands || {};
-var FEED = (new URLSearchParams(location.search).get('feed')) || 'https://keeper527.github.io/gaokao-hebei-site/data/';
-var PLANS = {};            /* 已加载的档（缓存） */
-var META = {};             /* 每档的 meta（分数/位次/本科线） */
+var FEED = new URLSearchParams(location.search).get('feed') || 'https://keeper527.github.io/gaokao-hebei-site/data/';
+var CACHE = {};
 var $ = function(id){ return document.getElementById(id); };
-var state = {
-  plan: null,
-  subject: 'physics',
-  score: null,           /* 用户输入的分数 */
-  layer: 'all',
-  q: '',
-  open: {},          /* slot -> true（展开） */
-  allOpen: false
-};
-
-function bandOf(subject, score){
-  var s = BYS[subject];
-  if(!s) return null;
-  var ranges = s.ranges || [];
-  for(var i = 0; i < ranges.length; i++){
-    if(score >= ranges[i][0] && score <= ranges[i][1]){
-      return {id: ranges[i][2], lo: ranges[i][0], hi: ranges[i][1]};
-    }
-  }
-  return null;
-}
-function subjectInfo(subject){ return BYS[subject] || {}; }
-function metaFor(id){
-  var b = BANDS[id] || {};
-  var subj = b.subject || (id.charAt(0) === 'P' ? 'physics' : 'history');
-  var s = BYS[subj] || {};
-  return {
-    id: id, score: b.score, lo: b.lo, hi: b.hi,
-    subject_cn: b.subject_cn || s.subject_cn || '',
-    line: s.control != null ? s.control : null,
-    label: (b.subject_cn || s.subject_cn || '') + ' ' + b.score + ' 分',
-    rank: null
-  };
-}
-function ensurePlan(id){
-  if(PLANS[id]) return Promise.resolve(PLANS[id]);
-  return fetch(FEED + 'plan-' + id + '.json').then(function(r){
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(function(d){
-    PLANS[id] = d;
-    var m = metaFor(id);
-    var sm = d.summary || {};
-    if(m.rank == null) m.rank = sm.rank;
-    META[id] = m;
-    return d;
-  });
-}
+var state = {subject:'physics', score:null, plan:null, layer:'all', q:'', open:{}, allOpen:false};
 
 function esc(s){
   return String(s == null ? '' : s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-function fmtRank(n){
-  if(n == null || isNaN(n)) return '—';
-  return Number(n).toLocaleString('zh-CN');
+function fmt(n){ return (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('zh-CN'); }
+
+var LC = {chong:'冲', wen:'稳', bao:'保', absolute_bao:'绝对保底'};
+var LCOL = {chong:'#f59e0b', wen:'#2563eb', bao:'#10b981', absolute_bao:'#0d9488'};
+var LORDER = ['chong','wen','bao','absolute_bao'];
+
+function subjInfo(s){ return BYS[s] || {}; }
+function bandOf(sub, score){
+  var rs = subjInfo(sub).ranges || [];
+  for(var i=0;i<rs.length;i++){
+    if(score >= rs[i][0] && score <= rs[i][1]) return {id:rs[i][2], lo:rs[i][0], hi:rs[i][1]};
+  }
+  return null;
 }
-function parseLine(metaLine){
-  var m = /(\d[\d,]*)\s*$/.exec(String(metaLine||''));
-  return m ? parseInt(m[1].replace(/,/g,''),10) : null;
-}
-/* 填报代号可能带括注（如「1767 · 11/12（同名专业当年两条，按招生计划册选一）」）：
-   代号进按钮（等宽、可复制、只复制代号本体），括注单独一行小字，避免手机端撑破卡片。 */
-function splitCode(raw){
-  var s = String(raw == null ? '' : raw);
-  var i = s.indexOf('（');
-  if(i === -1) i = s.indexOf('(');
-  var main = i === -1 ? s : s.slice(0, i);
-  var note = i === -1 ? '' : s.slice(i);
-  var parts = main.split('·');
-  var txt = (parts[0]||'').trim() + (parts.length > 1 ? '·' + (parts[1]||'').trim() : '');
-  return {txt: txt, note: note};
+function load(id){
+  if(CACHE[id]) return Promise.resolve(CACHE[id]);
+  return fetch(FEED + 'plan-' + id + '.json').then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){ CACHE[id] = d; return d; });
 }
 
-if(!BYS.physics && !BYS.history){
-  $('list').innerHTML = '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">未找到分数档数据（bands.js 未加载）</div>';
-  return;
-}
-
-/* ============ localStorage ============ */
-function storeKey(plan){ return 'gk_checked_v2_' + plan; }
-function loadChecked(plan){
-  try{ var v = JSON.parse(localStorage.getItem(storeKey(plan))||'[]'); return Array.isArray(v)?v:[]; }
-  catch(e){ return []; }
-}
-function saveChecked(plan, arr){
-  try{ localStorage.setItem(storeKey(plan), JSON.stringify(arr)); }catch(e){}
-}
-
-/* ============ 派生信息 ============ */
-function planInfo(id){
-  var p = PLANS[id], s = p.summary || {}, meta = META[id] || {};
+function infoOf(id){
+  var p = CACHE[id] || {}, s = p.summary || {}, b = BANDS[id] || {};
   var rows = p.rows || [];
-  var layers = s.layers || {};
-  /* 每层实际槽位区间 */
+  var si = subjInfo(b.subject || (id.charAt(0)==='P' ? 'physics' : 'history'));
   var range = {};
   rows.forEach(function(r){
-    if(!range[r.risk_layer]) range[r.risk_layer] = {min:r.slot, max:r.slot};
-    else { range[r.risk_layer].min = Math.min(range[r.risk_layer].min, r.slot); range[r.risk_layer].max = Math.max(range[r.risk_layer].max, r.slot); }
+    var a = range[r.risk_layer];
+    if(!a) range[r.risk_layer] = {min:r.slot, max:r.slot};
+    else { a.min = Math.min(a.min, r.slot); a.max = Math.max(a.max, r.slot); }
   });
-  var ch = p.charter && p.charter.counts ? p.charter.counts : {};
-  var covered = (ch.n_rows||rows.length) - (ch.n_uncovered_rows||0);
+  var ch = p.charter || {}, c = ch.counts || {};
+  var unc = c.uncovered_slots || [];
   return {
-    id: id,
-    meta: meta,
-    score: meta.score,
-    subject: meta.subject_cn || (s.subject_group === 'physics' ? '物理' : s.subject_group === 'history' ? '历史' : ''),
-    label: meta.label || (meta.subject_cn || '') + ' ' + (meta.score != null ? meta.score + ' 分' : id),
-    line: parseLine(meta.line),
-    rank: meta.rank != null ? meta.rank : s.rank,
-    rows: rows,
-    layers: layers,
-    range: range,
-    charter: p.charter || {},
-    chCounts: ch,
-    covered: covered,
-    uncoveredSlots: ch.uncovered_slots || [],
-    bao: p.bao || null,
-    acc: (p.accuracy_metrics && p.accuracy_metrics.rows) || [],
-    warnings: (s.warnings||[]).concat(s.rank_warnings||[]),
-    algo: s.algo_version || ''
+    id:id, p:p, s:s, rows:rows, layers:s.layers||{}, range:range,
+    bandScore:b.score, lo:b.lo, hi:b.hi,
+    subject_cn: b.subject_cn || si.subject_cn || '',
+    line: si.control != null ? si.control : null,
+    rank: s.rank, rules: c.n_rules, hard: c.n_hard_rows, nohard: c.n_no_hard_rows,
+    nrt: c.n_rows || rows.length, unc: unc,
+    covered: (c.n_rows || rows.length) - (c.n_uncovered_rows || 0),
+    bao: p.bao || {}, acc: (p.accuracy_metrics && p.accuracy_metrics.rows) || [],
+    warnings: (s.warnings || []).concat(s.rank_warnings || []), algo: s.algo_version || ''
   };
 }
 
-var LAYER_ORDER = ['chong','wen','bao','absolute_bao'];
-var LAYER_CN = {chong:'冲', wen:'稳', bao:'保', absolute_bao:'绝对保底'};
-var LAYER_COLOR = {chong:'#fbbf24', wen:'#38bdf8', bao:'#4ade80', absolute_bao:'#10b981'};
-
-/* ============ 渲染：科类 tab + 档位说明 ============ */
-function renderTabs(){
+/* ---------- 顶栏 ---------- */
+function renderTop(){
   var subs = [['physics','物理'],['history','历史']].filter(function(x){ return BYS[x[0]]; });
   $('subj-tabs').innerHTML = subs.map(function(x){
-    var on = x[0] === state.subject ? ' class="on"' : '';
-    return '<button type="button" role="tab" data-subject="'+x[0]+'"'+on+' aria-selected="'+(x[0]===state.subject)+'">'+esc(x[1])+'</button>';
+    var on = x[0] === state.subject;
+    return '<button type="button" role="tab" data-subject="'+x[0]+'"'+(on?' class="on"':'')+
+      ' aria-selected="'+on+'">'+esc(x[1])+'</button>';
   }).join('');
-  var si = subjectInfo(state.subject);
-  var rng = (si.lo != null && si.hi != null) ? ('可查 ' + si.lo + '–' + si.hi + ' 分 · 每 5 分一档') : '';
-  var note = rng;
-  if(state.score != null && state.plan && META[state.plan]){
-    var m = META[state.plan];
-    note = '你输入 <b>' + esc(state.score) + '</b> 分 → 命中 <b>' + esc(m.label) + '档</b>（覆盖 ' + esc(m.lo) + '–' + esc(m.hi) +
-      ' 分），下面 96 条按该档生成 · ' + rng;
-  }
-  $('band-note').innerHTML = note;
 }
 
-/* ============ 渲染：英雄区 ============ */
+/* ---------- 结论 ---------- */
 function renderHero(info){
-  var m = info.meta, s = PLANS[info.id].summary || {};
-  var shown = (state.score != null) ? state.score : info.score;   /* 用户输入的分数 */
-  var bandNote = (shown !== info.score) ? ('按 ' + esc(info.score) + ' 分档生成') : '';
-  var diff = (shown != null && info.line != null) ? shown - info.line : null;
-  var verdict, vcls = '';
-  if(diff == null){
-    verdict = '本科线信息未提供，请对照官方一分一段表'; vcls = ' class="bad"';
-  } else if(diff >= 0){
-    verdict = '高于本科线 ' + diff + ' 分 · 可上本科';
-  } else {
-    verdict = '低于本科线 ' + Math.abs(diff) + ' 分 · 未达本科线'; vcls = ' class="bad"';
-  }
-  var scoreHtml = '<div class="score-label">'+esc(info.subject||'')+' · 你的分数'+(bandNote?'（'+bandNote+'）':'')+'</div>' +
-    '<div class="score-big">' + (shown != null ? esc(shown) : '—') + '<span class="unit">分</span></div>' +
-    '<div class="verdict'+vcls+'"><span class="dot"></span>'+esc(verdict)+'</div>';
-  $('score-card').innerHTML = scoreHtml;
+  var shown = state.score != null ? state.score : info.bandScore;
+  var bandTxt = (shown !== info.bandScore) ? ('（按 ' + info.bandScore + ' 分档出方案）') : '';
+  var diff = (shown != null && info.line != null) ? (shown - info.line) : null;
 
-  /* 右侧：位次 + 自检徽章 */
-  var badges = [];
-  if(info.bao && info.bao.code === 'ok') badges.push('<span class="ok-badge good">✓ 保底自检通过</span>');
-  else if(info.bao) badges.push('<span class="ok-badge warn">保底自检：'+esc(info.bao.code||'?')+'</span>');
-  if(info.chCounts.n_uncovered_rows > 0) badges.push('<span class="ok-badge warn">⚠ 章程未采集 '+info.chCounts.n_uncovered_rows+' 条</span>');
-  if(s.slot_gap_note) badges.push('<span class="ok-badge warn">⚠ '+esc(s.slot_gap_note)+'</span>');
-  badges.push('<span class="ok-badge">章程覆盖 '+info.covered+'/'+(info.chCounts.n_rows||info.rows.length)+'</span>');
-  if(info.algo) badges.push('<span class="ok-badge">算法 '+esc(info.algo)+'</span>');
+  $('hero-label').textContent = (info.subject_cn || '') + ' · 你的分数' + bandTxt;
+  $('hero-score').innerHTML = esc(shown) + '<span>分</span>';
 
-  $('side-card').innerHTML =
-    '<div class="side-row"><span class="k">全省位次</span><span class="v mono">'+fmtRank(info.rank)+'<small>'+(info.score != null ? (esc(info.score) + ' 分位次') : (s.rank_method==='score_to_cumulative_count'?'分数→累计人数':''))+'</small></span></div>' +
-    '<div class="side-row"><span class="k">本科线</span><span class="v mono">'+(info.line!=null?fmtRank(info.line):'—')+'<small>2026 本科线</small></span></div>' +
-    '<div class="side-row"><span class="k">志愿总数</span><span class="v mono">'+(info.rows.length)+'<small>条</small></span></div>' +
-    '<div class="ok-badges">'+badges.join('')+'</div>';
+  var v = $('hero-verdict');
+  if(diff == null){ v.className = 'verdict'; v.textContent = '本科线未提供'; }
+  else if(diff >= 0){ v.className = 'verdict ok'; v.textContent = '✓ 高于本科线 ' + diff + ' 分 · 可报本科'; }
+  else { v.className = 'verdict bad'; v.textContent = '低于本科线 ' + Math.abs(diff) + ' 分 · 未达本科线'; }
+
+  $('hero-sub').textContent = info.rows.length
+    ? ('下面 ' + info.rows.length + ' 条按「' + (info.subject_cn || '') + ' ' + info.bandScore + ' 分」这一档生成' +
+       (info.lo != null ? '（覆盖 ' + info.lo + '–' + info.hi + ' 分）' : ''))
+    : '';
+
+  $('hero-stats').innerHTML =
+    '<div class="stat"><span class="k">全省位次</span><span class="v">' + fmt(info.rank) + '<small>' + esc(info.bandScore) + '分</small></span></div>' +
+    '<div class="stat"><span class="k">本科线</span><span class="v">' + fmt(info.line) + '<small>' + esc(info.subject_cn) + '</small></span></div>' +
+    '<div class="stat"><span class="k">志愿条数</span><span class="v">' + info.rows.length + '<small>条</small></span></div>' +
+    '<div class="stat"><span class="k">章程已采集</span><span class="v">' + info.covered + '<small>/ ' + info.nrt + '</small></span></div>';
 }
 
-/* ============ 渲染：分层分布 ============ */
+/* ---------- 分层 ---------- */
 function renderDist(info){
-  var total = info.rows.length || 1;
-  var segs = '', legend = '';
-  LAYER_ORDER.forEach(function(k){
+  var total = info.rows.length || 1, segs = '', leg = '';
+  LORDER.forEach(function(k){
     var n = info.layers[k] || 0;
     if(!n) return;
     var pct = n / total * 100;
+    var txt = pct >= 14 ? (LC[k] + ' ' + n) : (pct >= 6 ? String(n) : '');
+    segs += '<div class="seg" data-layer="'+k+'" title="'+LC[k]+' '+n+' 条" style="width:'+pct+'%;background:'+LCOL[k]+'">'+esc(txt)+'</div>';
     var r = info.range[k];
-    var segTxt = pct >= 12 ? (esc(LAYER_CN[k])+' '+n) : (pct >= 5 ? String(n) : '');
-    segs += '<div class="seg" data-layer="'+k+'" title="'+esc(LAYER_CN[k])+' '+n+' 条" style="width:'+pct+'%;background:'+LAYER_COLOR[k]+'">'+segTxt+'</div>';
-    legend += '<span class="it"><span class="sw" style="background:'+LAYER_COLOR[k]+'"></span>'+esc(LAYER_CN[k])+
-      ' <b>'+n+'</b> 条<span class="rng">'+ (r ? ('第 '+r.min+'–'+r.max+' 条') : '') +'</span></span>';
+    leg += '<span class="it"><span class="sw" style="background:'+LCOL[k]+'"></span>' + LC[k] + ' <b>' + n + '</b> 条' +
+      (r ? '<span style="color:#94a3b8">· 第 ' + r.min + '–' + r.max + ' 条</span>' : '') + '</span>';
   });
-  var firstLayer = info.rows.length ? info.rows[0].risk_layer : null;
   $('dist-card').innerHTML =
-    '<div class="dist-head"><h2>96 条志愿分层：冲 '+(info.layers.chong||0)+' · 稳 '+(info.layers.wen||0)+' · 保 '+(info.layers.bao||0)+' · 绝对保底 '+(info.layers.absolute_bao||0)+'</h2>'+
-    '<span class="sub">河北本科批 96 个「专业(类)+学校」平行志愿 · 无专业调剂</span></div>'+
-    '<div class="bar-track">'+segs+'</div>'+
-    '<div class="legend">'+legend+'</div>'+
-    '<div class="cta-row">'+
-      '<button class="btn primary" id="btn-start">从第 1 条开始核对 ↓</button>'+
-      '<button class="btn" id="btn-goto-bao">跳到绝对保底（第 '+(info.range.absolute_bao?info.range.absolute_bao.min:'—')+' 条）</button>'+
-    '</div>';
+    '<h2>96 条怎么分：冲 ' + (info.layers.chong||0) + ' · 稳 ' + (info.layers.wen||0) +
+    ' · 保 ' + (info.layers.bao||0) + ' · 绝保 ' + (info.layers.absolute_bao||0) + '</h2>' +
+    '<div class="sub">按往年投档位次排：前面冲、中间稳、后面保。点彩条也能按层筛。</div>' +
+    '<div class="bar">' + segs + '</div>' +
+    '<div class="legend">' + leg + '</div>';
 }
 
-/* ============ 渲染：速览 ============ */
-function renderQuick(info){
-  var ch = info.chCounts;
-  var hard = ch.n_hard_rows != null ? ch.n_hard_rows : 0;
-  var uncovered = info.uncoveredSlots.length ? ('第 ' + info.uncoveredSlots.slice(0, 6).join('、') + (info.uncoveredSlots.length > 6 ? ' 等' : '') + ' 条') : '无';
-  $('quick').innerHTML =
-    '<div class="glass q"><span class="k">章程有硬性限制</span><span class="v">'+(ch.n_hard_rows!=null?ch.n_hard_rows:'—')+'<small>条</small></span><span class="s">共 '+(ch.n_rules!=null?ch.n_rules:'—')+' 条不重复条款</span></div>'+
-    '<div class="glass q"><span class="k">章程已核·无硬限</span><span class="v">'+(ch.n_no_hard_rows!=null?ch.n_no_hard_rows:'—')+'<small>条</small></span><span class="s">已核对、未抽到硬性限制原文</span></div>'+
-    '<div class="glass q"><span class="k">章程未采集</span><span class="v">'+uncovered+'</span><span class="s">填报前请自行查询章程原文</span></div>'+
-    '<div class="glass q"><span class="k">算法回测（近三年模拟）</span><span class="v" id="acc-v">—</span><span class="s">同分位 100 名模拟考生命中率</span></div>';
-  var last = info.acc[info.acc.length-1];
-  if(last) $('acc-v').innerHTML = esc(last.chong_pct||'—')+'<small>冲层命中</small>';
-}
-
-/* ============ 渲染：筛选 chips ============ */
+/* ---------- 筛选项 ---------- */
 function renderChips(info){
-  var html = '<button class="chip'+(state.layer==='all'?' on':'')+'" data-layer="all">全部<span class="n">'+info.rows.length+'</span></button>';
-  LAYER_ORDER.forEach(function(k){
+  var h = '<button class="chip' + (state.layer==='all'?' on':'') + '" data-layer="all">全部<span class="n">' + info.rows.length + '</span></button>';
+  LORDER.forEach(function(k){
     var n = info.layers[k] || 0;
     if(!n) return;
-    html += '<button class="chip'+(state.layer===k?' on':'')+'" data-layer="'+k+'">'+esc(LAYER_CN[k])+'<span class="n">'+n+'</span></button>';
+    h += '<button class="chip' + (state.layer===k?' on':'') + '" data-layer="'+k+'">' + LC[k] + '<span class="n">' + n + '</span></button>';
   });
-  $('layer-chips').innerHTML = html;
+  $('layer-chips').innerHTML = h;
 }
 
-/* ============ 渲染：清单 ============ */
-function rowDetailHtml(r){
-  var html = '';
-  /* reason */
-  if(r.reason){
-    html += '<div class="detail-block"><h4>▍录取参考依据</h4><div class="reason-text">'+esc(r.reason)+'</div></div>';
-  }
-  /* risk_notes */
+/* ---------- 清单 ---------- */
+function detailHtml(r){
+  var h = '';
+  if(r.reason) h += '<div class="dblock"><h4>为什么排在这里</h4><div class="reason">' + esc(r.reason) + '</div></div>';
   if(r.risk_notes && r.risk_notes.length){
-    html += '<div class="detail-block"><h4>▍风险提示</h4><ul class="note-list">'+
-      r.risk_notes.map(function(n){ return '<li class="risk"><span class="ic">⚠</span><span>'+esc(n)+'</span></li>'; }).join('')+
-      '</ul></div>';
+    h += '<div class="dblock"><h4>风险提示</h4><ul class="ul">' +
+      r.risk_notes.map(function(x){ return '<li class="risk">⚠ <span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div>';
   }
   if(r.b1_notes && r.b1_notes.length){
-    html += '<div class="detail-block"><h4>▍数据标记</h4><ul class="note-list">'+
-      r.b1_notes.map(function(n){ return '<li class="info"><span class="ic">◈</span><span>'+esc(n)+'</span></li>'; }).join('')+
-      '</ul></div>';
+    h += '<div class="dblock"><h4>数据标记</h4><ul class="ul">' +
+      r.b1_notes.map(function(x){ return '<li>◈ <span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div>';
   }
-  /* 章程 */
   var c = r.charter || {};
   if(c.status === 'hard' && c.items && c.items.length){
-    html += '<div class="detail-block"><h4>▍招生章程硬性限制（退档风险 · '+c.items.length+' 条原文）</h4><ul class="note-list">'+
+    h += '<div class="dblock"><h4>招生章程硬性限制（' + c.items.length + ' 条原文，可能退档）</h4><ul class="ul">' +
       c.items.map(function(it){
-        var named = it.major_named ? '<span class="named">原文点名本条专业</span>' : '';
-        return '<li class="hard"><span class="ic">⛔</span><span><span class="charter-cat">'+esc(it.category_cn||'章程')+'</span>'+esc(it.text)+named+'</span></li>';
-      }).join('')+
-      '</ul></div>';
+        return '<li class="hard">⛔ <span><span class="cat">' + esc(it.category_cn || '章程') + '</span>' + esc(it.text) +
+          (it.major_named ? '<b>（原文点名本专业）</b>' : '') + '</span></li>';
+      }).join('') + '</ul></div>';
   } else if(c.status === 'no_hard'){
-    html += '<div class="detail-block"><h4>▍招生章程</h4><div class="reason-text">该校章程已核对，未抽到硬性限制条款。填报前仍建议对照当年章程复核。</div></div>';
+    h += '<div class="dblock"><h4>招生章程</h4><div class="reason">该校章程已核对，未抽到硬性限制条款。填报前仍建议对照当年章程复核。</div></div>';
   } else if(c.status === 'uncovered'){
-    html += '<div class="detail-block"><h4>▍招生章程</h4><div class="reason-text" style="border-color:rgba(251,191,36,.4)">⚠ 该校章程未采集。填报前请自行查询当年招生章程，核对选科 / 体检 / 单科 / 语种要求。</div></div>';
+    h += '<div class="dblock"><h4>招生章程</h4><div class="reason">⚠ 该校章程未采集，填报前请自行查询当年招生章程，核对选科 / 体检 / 单科 / 语种要求。</div></div>';
   }
-  return html;
+  return h;
 }
-
-function rowFlagHtml(c){
+function flagHtml(c){
   if(!c) return '';
-  if(c.status === 'hard') return '<span class="charter-flag hard">⛔ 章程限制 '+(c.n_hard||0)+'</span>';
-  if(c.status === 'uncovered') return '<span class="charter-flag uncovered">⚠ 章程未采集</span>';
-  if(c.status === 'no_hard') return '<span class="charter-flag no_hard">章程已核</span>';
+  if(c.status === 'hard') return '<span class="flag">⛔ 章程限制 ' + (c.n_hard || 0) + '</span>';
+  if(c.status === 'uncovered') return '<span class="flag">⚠ 章程未采集</span>';
   return '';
+}
+function loadChecked(id){
+  try{ var v = JSON.parse(localStorage.getItem('gkck_' + id) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+}
+function saveChecked(id, arr){
+  try{ localStorage.setItem('gkck_' + id, JSON.stringify(arr)); }catch(e){}
 }
 
 function renderList(info){
-  var checked = loadChecked(state.plan);
-  var checkedSet = {};
-  checked.forEach(function(x){ checkedSet[x] = true; });
+  var done = {}, arr = loadChecked(info.id);
+  arr.forEach(function(x){ done[x] = true; });
   var q = state.q.trim().toLowerCase();
-  var shown = 0;
-  var html = '';
+  var h = '', shown = 0;
+
   info.rows.forEach(function(r){
     if(state.layer !== 'all' && r.risk_layer !== state.layer) return;
     if(q){
-      var hay = (r.school + ' ' + r.major + ' ' + (r.direction||'') + ' ' + r.filling_code + ' ' + (r.display_name||'')).toLowerCase();
-      if(hay.indexOf(q) === -1) return;
+      var hay = [r.school, r.school_display, r.major, r.direction, r.filling_code, r.display_name].join(' ').toLowerCase();
+      if(hay.indexOf(q) < 0) return;
     }
     shown++;
     var open = state.allOpen || !!state.open[r.slot];
-    var done = !!checkedSet[r.slot];
-    var confCls = r.confidence === 'high' ? 'high' : r.confidence === 'medium' ? 'medium' : 'low';
-    var confCn = r.confidence === 'high' ? '高' : r.confidence === 'medium' ? '中' : '低';
-    var codeInfo = splitCode(r.filling_code);
-    var codeTxt = codeInfo.txt;
-    html +=
-    '<article class="glass row'+(open?' open':'')+(done?' done':'')+'" data-slot="'+r.slot+'" data-row>'+
-      '<label class="chk" title="标记为已录入官方系统"><input type="checkbox" data-check data-slot="'+r.slot+'"'+(done?' checked':'')+' aria-label="已录入第'+r.slot+'条"></label>'+
-      '<div class="slot mono"><b>'+r.slot+'</b>/'+info.rows.length+'</div>'+
-      '<div class="row-main">'+
-        '<div class="row-title">'+esc(r.major)+'<span class="major"> · </span>'+esc(r.school_display||r.school)+'</div>'+
-        '<div class="row-sub">'+
-          (r.direction ? '<span>方向：'+esc(r.direction)+'</span>' : '')+
-          '<span>参考位次 <b>'+fmtRank(Math.round(r.ref_center_used||0))+'</b></span>'+
-          (r.margin_used != null ? '<span>margin '+(r.margin_used>=0?'+':'')+esc((r.margin_used*100).toFixed(1))+'%</span>' : '')+
-        '</div>'+
-      '</div>'+
-      '<div class="row-meta">'+
-        '<button class="code-btn" data-copy title="点击复制填报代号：'+esc(codeTxt)+'">'+esc(codeTxt)+'<span class="cp">复制</span></button>'+
-        '<span class="tag '+esc(r.risk_layer)+'"><span class="d"></span>'+esc(LAYER_CN[r.risk_layer]||r.risk_layer)+'</span>'+
-        rowFlagHtml(r.charter)+
-        '<span class="conf '+confCls+'" title="置信度"><span class="d"></span>'+confCn+'</span>'+
-        '<span class="chev">▾</span>'+
-        (codeInfo.note ? '<div class="code-note">⚠ '+esc(codeInfo.note)+'</div>' : '')+
-      '</div>'+
-      '<div class="row-detail">'+rowDetailHtml(r)+'</div>'+
+    var isDone = !!done[r.slot];
+    var codeRaw = String(r.filling_code || '');
+    var note = '';
+    var ci = codeRaw.indexOf('（');
+    if(ci < 0) ci = codeRaw.indexOf('(');
+    if(ci >= 0){ note = codeRaw.slice(ci); codeRaw = codeRaw.slice(0, ci); }
+    var codeTxt = codeRaw.split('·').map(function(x){ return x.trim(); }).join(' · ');
+    var conf = r.confidence === 'high' ? '高' : r.confidence === 'medium' ? '中' : '低';
+
+    h += '<article class="row' + (open ? ' open' : '') + (isDone ? ' done' : '') + '" data-slot="' + r.slot + '" data-row>' +
+      '<div class="row-head">' +
+        '<label class="chk" title="已录入官方系统就打勾"><input type="checkbox" data-check data-slot="' + r.slot + '"' + (isDone ? ' checked' : '') + ' aria-label="第' + r.slot + '条已录入"></label>' +
+        '<span class="slot">' + r.slot + '</span>' +
+        '<div class="title">' +
+          '<div class="t1">' + esc(r.major) + '<em>·</em>' + esc(r.school_display || r.school) + '</div>' +
+          '<div class="t2">参考位次 <b>' + fmt(Math.round(r.ref_center_used || 0)) + '</b> · 置信 ' + conf +
+            (r.direction ? ' · 方向 ' + esc(r.direction) : '') + '</div>' +
+        '</div>' +
+        '<div class="right">' +
+          '<button class="code" data-copy title="复制填报代号">' + esc(codeTxt) + '<small>点一下复制</small></button>' +
+          '<span class="tag ' + esc(r.risk_layer) + '">' + (LC[r.risk_layer] || r.risk_layer) + '</span>' +
+          flagHtml(r.charter) +
+          '<span class="chev">▾</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="row-body">' + detailHtml(r) + '</div>' +
     '</article>';
   });
-  $('list').innerHTML = html || '<div class="glass" style="padding:36px;text-align:center;color:var(--txt3)">没有符合条件的志愿</div>';
-  $('list-title').textContent = state.layer === 'all' ? '志愿清单' : (LAYER_CN[state.layer]||state.layer) + '层志愿';
-  $('list-hint').textContent = '共 ' + shown + ' 条 · 点击任意一行展开参考依据与章程条款';
-  /* 进度 */
-  var n = checked.length, tot = info.rows.length, pct = tot ? Math.round(n/tot*100) : 0;
+
+  $('list').innerHTML = h || '<div class="card empty">没有符合条件的志愿</div>';
+  $('list-title').textContent = state.layer === 'all' ? '志愿清单' : (LC[state.layer] + ' 层志愿');
+  $('list-hint').textContent = '共 ' + shown + ' 条 · 点任意一行看依据和章程条款';
+
+  var n = arr.length, tot = info.rows.length, pct = tot ? Math.round(n / tot * 100) : 0;
   $('tp-n').textContent = n; $('tp-total').textContent = tot;
   $('tp-bar').style.width = pct + '%';
-  $('pg-n').textContent = n + '/' + tot;
-  $('pg-pct').textContent = pct + '%';
   $('pg-bar').style.width = pct + '%';
-  $('pg-left').textContent = tot - n > 0 ? ('还差 ' + (tot-n) + ' 条') : '✓ 全部录入完成';
+  $('pg-pct').textContent = pct + '%';
 }
 
-/* ============ 渲染：声明区 ============ */
+/* ---------- 披露 ---------- */
 function renderDisclose(info){
-  var ch = info.chCounts;
-  var covPct = (ch.n_rows||info.rows.length) ? Math.round(info.covered/(ch.n_rows||info.rows.length)*100) : 0;
-  var uncoveredTxt = info.uncoveredSlots.length ? ('未采集槽位：第 ' + info.uncoveredSlots.join('、') + ' 条') : '无未采集';
-  var warningsHtml = info.warnings.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join('');
+  var covPct = info.nrt ? Math.round(info.covered / info.nrt * 100) : 0;
+  var uncTxt = info.unc.length ? ('未采集：第 ' + info.unc.slice(0, 6).join('、') + (info.unc.length > 6 ? ' 等' : '') + ' 条') : '无未采集';
   var accHtml = '';
   if(info.acc.length){
-    accHtml = '<table class="acc-table"><thead><tr><th>模拟年份</th><th>冲层命中</th><th>滑档率</th><th>保底有效</th><th>覆盖</th></tr></thead><tbody>'+
+    accHtml = '<table class="acc"><thead><tr><th>模拟年份</th><th>冲层命中</th><th>滑档率</th><th>保底有效</th></tr></thead><tbody>' +
       info.acc.map(function(a){
-        return '<tr><td>'+esc(a.validation_year)+' 年</td><td><b>'+esc(a.chong_pct||'—')+'</b></td><td>'+esc(a.slippage_pct||'—')+'</td><td>'+esc(a.bao_rel_pct||'—')+'</td><td>'+esc(a.coverage_pct||'—')+'</td></tr>';
-      }).join('')+'</tbody></table>';
+        return '<tr><td>' + esc(a.validation_year) + '</td><td><b>' + esc(a.chong_pct || '—') + '</b></td><td>' +
+          esc(a.slippage_pct || '—') + '</td><td>' + esc(a.bao_rel_pct || '—') + '</td></tr>';
+      }).join('') + '</tbody></table>';
   }
+  var warn = info.warnings.length ? ('<ul class="ul">' + info.warnings.map(function(w){ return '<li>⚠ <span>' + esc(w) + '</span></li>'; }).join('') + '</ul>') : '<p>无系统级警告。</p>';
   $('disclose').innerHTML =
-    '<h2>如实披露 · 使用前必读</h2>'+
-    '<div class="disclose-grid">'+
-      '<div class="dis-card"><h3>📋 招生章程覆盖</h3>'+
-        '<div class="meter"><i style="width:'+covPct+'%"></i></div>'+
-        '<p><b>'+info.covered+' / '+(ch.n_rows||info.rows.length)+'</b> 条志愿已采集章程（'+covPct+'%）：'+
-        (ch.n_hard_rows!=null?('<b>'+ch.n_hard_rows+'</b> 条有硬性限制原文（'+ (ch.n_rules!=null?ch.n_rules:'—') +' 条不重复条款，展开行可见），'):'')+
-        (ch.n_no_hard_rows!=null?('<b>'+ch.n_no_hard_rows+'</b> 条已核对无硬限，'):'')+
-        '<b style="color:var(--amber)">'+info.uncoveredSlots.length+'</b> 条未采集（'+esc(uncoveredTxt)+'），填报前必须自行查章程。</p></div>'+
-      '<div class="dis-card"><h3>🖨 本清单不印招生计划数</h3>'+
-        '<p>为避免与官方当年计划不符造成误导，本清单<strong>不印刷招生计划数</strong>。在河北省教育考试院系统填报时，以当年公布的招生计划为准。</p></div>'+
-      '<div class="dis-card"><h3>🧮 预生成静态数据</h3>'+
-        '<p>本页面为<strong>预生成</strong>的静态清单，<strong>不能按你的分数实时重算</strong>。分数、位次、参考位次均为生成时刻的快照；算法版本 '+esc(info.algo||'—')+'。</p></div>'+
-      '<div class="dis-card warn-card"><h3>⚠ 填报前核对（'+esc(info.subject||'')+'）</h3>'+
-        '<ul>'+(warningsHtml || '<li>无系统级警告</li>')+'</ul>'+
-        '<p style="margin-top:6px">章程硬性限制条款逐字引用自各校招生章程，未改写、未推断；原文未点名你的专业不等于与你无关。</p></div>'+
-      '<div class="dis-card'+(info.acc.length?'':' danger-card')+'"><h3>📊 算法回测（同分位模拟）</h3>'+
-        (accHtml || '<p>暂无回测数据。</p>')+
-        (info.acc.length?'<p style="margin-top:6px;font-size:12px;color:var(--txt3)">模拟 ≠ 保证，实际投档以官方结果为准。</p>':'')+'</div>'+
-      '<div class="dis-card"><h3>🔒 保底自检</h3>'+
-        (info.bao && info.bao.statement ? '<p>'+esc(info.bao.statement)+'</p>' : '<p>无保底自检数据。</p>')+'</div>'+
+    '<h2>如实披露 · 使用前必读</h2>' +
+    '<div class="dgrid">' +
+      '<div class="dcard"><h3>招生章程覆盖</h3>' +
+        '<div class="meter"><i style="width:' + covPct + '%"></i></div>' +
+        '<p><b>' + info.covered + ' / ' + info.nrt + '</b> 条已采集（' + covPct + '%）：' +
+        (info.hard != null ? '<b>' + info.hard + '</b> 条有硬性限制原文，' : '') +
+        (info.nohard != null ? '<b>' + info.nohard + '</b> 条已核无硬限，' : '') +
+        '<b>' + info.unc.length + '</b> 条未采集（' + esc(uncTxt) + '）。填报前必须自己再查章程。</p></div>' +
+      '<div class="dcard"><h3>不印招生计划数</h3>' +
+        '<p>清单不印招生计划数——官方每年都变，印了容易误导。填报时以河北省教育考试院当年公布的计划为准。</p></div>' +
+      '<div class="dcard"><h3>预生成，不能按分数实时重算</h3>' +
+        '<p>这是提前生成好的静态清单：按 5 分一档，你输入分数后取最近的一档。算法版本 ' + esc(info.algo || '—') + '。</p></div>' +
+      '<div class="dcard"><h3>填报前必须核对</h3>' + warn +
+        '<p style="margin-top:6px">章程条款是逐字引用原文，未改写；原文没点名你的专业，也不等于与你无关。</p></div>' +
+      '<div class="dcard"><h3>算法回测（同分位 100 名模拟考生）</h3>' + (accHtml || '<p>暂无回测数据。</p>') +
+        (accHtml ? '<p style="margin-top:6px;color:#9aa4b2">模拟≠保证，实际以官方投档结果为准。</p>' : '') + '</div>' +
+      '<div class="dcard"><h3>保底自检</h3><p>' + esc(info.bao.statement || '无保底自检数据。') + '</p></div>' +
     '</div>';
-  /* 页脚 */
-  var d = new Date();
-  var dateStr = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  $('foot').innerHTML = '河北高考志愿填报 · 本科批 96 平行志愿（无专业调剂）<span class="sep">·</span>打印日期 ' + dateStr +
-    '<span class="sep">·</span>请以河北省教育考试院官方系统与当年招生章程为准';
-  /* 打印抬头 */
-  $('print-meta').innerHTML = esc(info.label) + ' · 位次 <b>' + fmtRank(info.rank) + '</b> · ' + esc(info.meta.line||'') +
-    ' · 冲 '+(info.layers.chong||0)+' / 稳 '+(info.layers.wen||0)+' / 保 '+(info.layers.bao||0)+' / 绝对保底 '+(info.layers.absolute_bao||0)+
-    ' · 已录 <span id="pm-n">0</span>/'+info.rows.length;
+
+  $('foot').innerHTML = '河北高考志愿 · 本科批 96 平行志愿（无专业调剂）<br>请以河北省教育考试院官方系统与各校当年招生章程为准';
+  $('cover-title').textContent = '河北高考 · 本科批 96 志愿清单（' + (info.subject_cn || '') + ' ' + info.bandScore + ' 分档）';
 }
 
-/* ============ 按分数取档 ============ */
-function setBusy(on){
-  $('list').innerHTML = on
-    ? '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">正在读取这一档的 96 条清单…</div>'
-    : '';
+function renderAll(info){
+  renderTop(); renderHero(info); renderDist(info); renderChips(info);
+  renderList(info); renderDisclose(info);
+  $('btn-expand').textContent = state.allOpen ? '全部收起' : '全部展开';
+  $('controls').style.display = '';
+  $('disclose').style.display = '';
+  $('bar-bottom').style.display = '';
 }
+
+/* ---------- 线下 / 错误 ---------- */
 function showBelow(score){
-  var si = subjectInfo(state.subject), ba = si.below_admission || {};
+  var si = subjInfo(state.subject), ba = si.below_admission || {};
   var cn = si.subject_cn || '', line = si.control != null ? si.control : ba.line;
-  var gap = (line != null) ? (line - score) : null;
+  var gap = line != null ? (line - score) : null;
   state.plan = null;
+  $('band-note').className = 'note';
   $('band-note').innerHTML = '';
-  $('score-card').innerHTML =
-    '<div class="score-label">' + esc(cn) + ' · 你输入的分数</div>' +
-    '<div class="score-big">' + esc(score) + '<span class="unit">分</span></div>' +
-    '<div class="verdict bad"><span class="dot"></span>低于 2026 本科线 ' + esc(line) + ' 分' +
-      (gap != null ? '（差 ' + esc(gap) + ' 分）' : '') + ' · 普通类本科没有可填的志愿</div>';
-  $('side-card').innerHTML =
-    '<div class="side-row"><span class="k">本科线</span><span class="v mono">' + fmtRank(line) + '<small>2026 ' + esc(cn) + '</small></span></div>' +
-    '<div class="side-row"><span class="k">普通类可填</span><span class="v mono">' + esc(ba.general_rows != null ? ba.general_rows : 0) + '<small>条</small></span></div>' +
-    '<div class="side-row"><span class="k">特殊类型</span><span class="v mono">' + esc(ba.special_rows != null ? ba.special_rows : 0) + '<small>条</small></span></div>';
-  $('dist-card').innerHTML =
-    '<div class="band-warn"><b>这一档没有可生成的志愿方案。</b><br>' +
-    '2026 年' + esc(cn) + '本科线 ' + esc(line) + ' 分，' + esc(ba.year || 2026) + ' 年普通类本科批最低投档就在线下——' +
-    '线下只有 <b>' + esc(ba.special_rows != null ? ba.special_rows : 0) + '</b> 条特殊类型（' + esc(ba.kinds_cn || '八协计划、预科班') + '），且有身份资格要求。<br>' +
-    '所以这里不给你「基本必滑」的 96 条。建议：① 先查自己是否符合' + esc(ba.kinds_cn || '特殊类型') + '的报考资格；② 考虑专科批或复读。</div>';
-  $('quick').innerHTML = '';
-  $('controls').style.display = 'none';
+  $('hero-label').textContent = cn + ' · 你的分数';
+  $('hero-score').innerHTML = esc(score) + '<span>分</span>';
+  var v = $('hero-verdict');
+  v.className = 'verdict bad';
+  v.textContent = '低于 2026 本科线 ' + line + ' 分' + (gap != null ? '（差 ' + gap + ' 分）' : '');
+  $('hero-sub').textContent = '普通类本科没有可填的志愿';
+  $('hero-stats').innerHTML =
+    '<div class="stat"><span class="k">本科线</span><span class="v">' + fmt(line) + '<small>' + esc(cn) + '</small></span></div>' +
+    '<div class="stat"><span class="k">普通类可填</span><span class="v">' + (ba.general_rows || 0) + '<small>条</small></span></div>' +
+    '<div class="stat"><span class="k">特殊类型</span><span class="v">' + (ba.special_rows || 0) + '<small>条</small></span></div>' +
+    '<div class="stat"><span class="k">志愿条数</span><span class="v">0<small>条</small></span></div>';
+  $('dist-card').innerHTML = '<div class="warnbox"><b>这一档没有可生成的志愿方案。</b><br>' +
+    '2026 年' + esc(cn) + '本科线 ' + esc(line) + ' 分，线下普通类本科批没有可填的学校；线下只有 <b>' + (ba.special_rows || 0) +
+    '</b> 条特殊类型（' + esc(ba.kinds_cn || '八协计划、预科班') + '），还要有身份资格。<br>' +
+    '所以这里不给你「基本必滑」的 96 条。建议：① 查自己是否符合' + esc(ba.kinds_cn || '特殊类型') +
+    ' 的报考资格；② 看专科批或复读。</div>';
+  $('list').innerHTML = '';
   $('list-title').textContent = '没有可报的本科志愿';
   $('list-hint').textContent = '';
-  $('list').innerHTML = '';
+  $('controls').style.display = 'none';
   $('disclose').innerHTML = '';
   $('disclose').style.display = 'none';
+  $('bar-bottom').style.display = 'none';
+  $('tp-bar').style.width = '0%';
 }
-function showScore(score){
-  var subj = state.subject, si = subjectInfo(subj);
-  var cn = si.subject_cn || '';
-  if(si.lo != null && score < si.lo){ showBelow(score); return; }
+
+function showError(msg){
+  $('list').innerHTML = '<div class="card empty">读不到这一档的数据（' + esc(msg) + '）。<br>请检查网络后重试。</div>';
+  $('controls').style.display = 'none';
+  $('bar-bottom').style.display = 'none';
+}
+
+/* ---------- 取档 ---------- */
+function showScore(score, clampMsg){
+  var subj = state.subject, si = subjInfo(subj);
   var band = bandOf(subj, score);
   var extra = '';
+
   if(!band){
-    // 高于最高档：用最高档，并说明
-    var top = subj === 'physics' ? 'P680' : 'H650';
-    band = {id: top, lo: si.hi - 4, hi: si.hi};
-    extra = '（你的分数高于最高档 ' + si.hi + ' 分，按最高档 ' + si.hi + ' 分清单展示）';
+    if(si.lo != null && score < si.lo){ state.score = score; showBelow(score); return; }
+    if(si.hi != null && score > si.hi){
+      band = {id: (subj === 'physics' ? 'P680' : 'H650'), lo: si.hi - 4, hi: si.hi};
+      extra = '（你的分数高于最高档 ' + si.hi + ' 分，按最高档 ' + si.hi + ' 分清单展示）';
+    }
   }
+  if(!band){ showError('分数不在可查范围内'); return; }
+
   state.score = score;
   state.plan = band.id;
   state.layer = 'all'; state.q = ''; state.open = {}; state.allOpen = false;
   if($('q')) $('q').value = '';
-  $('controls').style.display = '';
-  $('disclose').style.display = '';
-  setBusy(true);
-  ensurePlan(band.id).then(function(){
-    render();
-    $('band-note').innerHTML += extra;
-    if(/P600|H515/.test(band.id) && extra === ''){ /* noop */ }
+
+  var bandLabel = (si.subject_cn || '') + ' ' + band.id.replace(/^[PH]/, '') + ' 分档';
+  $('band-note').className = 'note';
+  $('band-note').innerHTML =
+    (clampMsg ? ('<b>' + esc(clampMsg) + '</b> · ') : '') +
+    '你输入 <b>' + esc(score) + '</b> 分 → 命中 <b>' + esc(bandLabel) + '</b>（覆盖 ' + band.lo + '–' + band.hi +
+    ' 分），下面按这一档出清单' + extra;
+
+  try{
+    var u = new URL(location.href);
+    u.searchParams.set('subject', subj);
+    u.searchParams.set('score', String(score));
+    history.replaceState(null, '', u.toString());
+  }catch(e){}
+
+  $('list').innerHTML = '<div class="card empty">正在读取这一档的 96 条清单…</div>';
+  load(band.id).then(function(){
+    renderAll(infoOf(band.id));
   }).catch(function(err){
-    $('list').innerHTML = '<div class="band-warn">读不到这一档的数据（' + esc(err && err.message) + '）。<br>' +
-      '请确认网络可用，或稍后重试；也可以直接打开正式站点：' +
-      '<a href="https://keeper527.github.io/gaokao-hebei-site/" target="_blank" rel="noopener">keeper527.github.io/gaokao-hebei-site</a></div>';
-    $('controls').style.display = 'none';
+    showError(err && err.message ? err.message : '未知错误');
   });
 }
 
-/* ============ 主渲染 ============ */
-function render(){
-  if(!state.plan || !PLANS[state.plan]) return;
-  var info = planInfo(state.plan);
-  renderTabs(); renderHero(info); renderDist(info); renderQuick(info); renderChips(info); renderList(info); renderDisclose(info);
-  var pm = $('pm-n'); if(pm) pm.textContent = loadChecked(state.plan).length;
-  /* 展开按钮文案 */
-  $('btn-expand').textContent = state.allOpen ? '全部收起' : '全部展开';
-}
-
-/* ============ 事件 ============ */
+/* ---------- 事件 ---------- */
 $('subj-tabs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-subject]');
-  if(!b || b.dataset.subject === state.subject) return;
-  state.subject = b.dataset.subject;
-  var si = subjectInfo(state.subject);
-  var sc = (state.score != null) ? state.score : (si.control != null ? si.control : (si.lo || 500));
+  if(!b) return;
+  var next = b.dataset.subject;
+  if(next === state.subject) return;
+  state.subject = next;
+  var si = subjInfo(next), lo = si.lo, hi = si.hi;
+  var sc = (state.score != null) ? state.score : (si.control != null ? si.control : lo);
+  var msg = '';
+  if(sc != null && lo != null && (sc < lo || sc > hi)){
+    sc = Math.min(Math.max(sc, lo), hi);
+    msg = '已把分数调到' + (si.subject_cn || '') + '可查范围 ' + lo + '–' + hi + ' 分';
+  }
   $('score-input').value = sc;
-  showScore(sc);
+  renderTop();
+  showScore(sc, msg);
 });
+
 $('score-form').addEventListener('submit', function(e){
   e.preventDefault();
   var v = parseInt($('score-input').value, 10);
@@ -981,94 +706,75 @@ $('score-form').addEventListener('submit', function(e){
 });
 
 $('layer-chips').addEventListener('click', function(e){
-  var b = e.target.closest('button[data-layer]');
+  var b = e.target.closest('[data-layer]');
   if(!b) return;
   state.layer = b.dataset.layer;
-  renderList(planInfo(state.plan));
-  renderChips(planInfo(state.plan));
+  var info = infoOf(state.plan);
+  renderChips(info); renderList(info);
 });
 
 $('q').addEventListener('input', function(){
   state.q = $('q').value;
-  renderList(planInfo(state.plan));
+  if(state.plan) renderList(infoOf(state.plan));
 });
 
 $('btn-expand').addEventListener('click', function(){
-  state.allOpen = !state.allOpen;
-  state.open = {};
-  renderList(planInfo(state.plan));
+  state.allOpen = !state.allOpen; state.open = {};
+  renderList(infoOf(state.plan));
   $('btn-expand').textContent = state.allOpen ? '全部收起' : '全部展开';
 });
 
 $('btn-print').addEventListener('click', function(){ window.print(); });
 
-/* 动态按钮（render 后生成）：委托到 document */
 document.addEventListener('click', function(e){
-  var start = e.target.closest('#btn-start');
-  if(start){
-    var first = document.querySelector('#list [data-row]');
-    if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
-    return;
-  }
-  var bao = e.target.closest('#btn-goto-bao');
-  if(bao){
-    var info = planInfo(state.plan);
-    var slot = info.range.absolute_bao ? info.range.absolute_bao.min : 1;
-    var el = document.querySelector('#list [data-row][data-slot="'+slot+'"]');
-    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
-    return;
-  }
-  /* 分布条分段点击 → 按层筛选 */
-  var seg = e.target.closest('.bar-track .seg[data-layer]');
-  if(seg){
+  var seg = e.target.closest('.bar .seg[data-layer]');
+  if(seg && state.plan){
     state.layer = seg.dataset.layer;
-    renderChips(planInfo(state.plan));
-    renderList(planInfo(state.plan));
+    var info = infoOf(state.plan);
+    renderChips(info); renderList(info);
   }
 });
 
-/* 委托：行点击 / 复制 / 勾选 */
 $('list').addEventListener('click', function(e){
   var copyBtn = e.target.closest('[data-copy]');
-  var check = e.target.closest('[data-check]');
-  var row = e.target.closest('[data-row]');
-
   if(copyBtn){
     e.stopPropagation();
-    var slot = copyBtn.closest('[data-row]').dataset.slot;
-    var r = null;
-    planInfo(state.plan).rows.forEach(function(x){ if(String(x.slot)===String(slot)) r = x; });
+    var row = copyBtn.closest('[data-row]');
+    var r = null, rows = infoOf(state.plan).rows;
+    for(var i = 0; i < rows.length; i++){ if(String(rows[i].slot) === String(row.dataset.slot)) { r = rows[i]; break; } }
     if(!r) return;
-    var cd = splitCode(r.filling_code);
-    var txt = cd.txt.replace(/\s+/g,'');
-    var done = function(){
+    var raw = String(r.filling_code || '');
+    var ci = raw.indexOf('（'); if(ci < 0) ci = raw.indexOf('(');
+    var txt = (ci >= 0 ? raw.slice(0, ci) : raw).replace(/\s+/g, '');
+    var html0 = copyBtn.innerHTML;
+    var ok = function(){
       copyBtn.classList.add('copied');
-      copyBtn.innerHTML = esc(cd.txt) + '<span class="cp">已复制 ✓</span>';
-      setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.innerHTML = esc(cd.txt) + '<span class="cp">复制</span>'; }, 1300);
+      copyBtn.innerHTML = '已复制 ✓<small>' + esc(txt) + '</small>';
+      setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.innerHTML = html0; }, 1300);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt); done(); });
-    } else { fallbackCopy(txt); done(); }
+      navigator.clipboard.writeText(txt).then(ok).catch(function(){ fallbackCopy(txt); ok(); });
+    } else { fallbackCopy(txt); ok(); }
     return;
   }
-
-  if(check){
+  var chk = e.target.closest('[data-check]');
+  if(chk){
     e.stopPropagation();
     var arr = loadChecked(state.plan);
-    var s = Number(check.dataset.slot);
-    var idx = arr.indexOf(s);
-    if(check.checked && idx === -1) arr.push(s);
-    if(!check.checked && idx > -1) arr.splice(idx, 1);
+    var slot = Number(chk.dataset.slot);
+    var idx = arr.indexOf(slot);
+    if(chk.checked && idx < 0) arr.push(slot);
+    if(!chk.checked && idx >= 0) arr.splice(idx, 1);
     saveChecked(state.plan, arr);
-    renderList(planInfo(state.plan));
+    renderList(infoOf(state.plan));
     return;
   }
-
-  if(row){
-    var slot = row.dataset.slot;
+  var rowEl = e.target.closest('[data-row]');
+  if(rowEl){
     if(state.allOpen){ state.allOpen = false; $('btn-expand').textContent = '全部展开'; }
-    state.open[slot] = !state.open[slot];
-    renderList(planInfo(state.plan));
+    var s = rowEl.dataset.slot;
+    state.open[s] = !state.open[s];
+    renderList(infoOf(state.plan));
   }
 });
 
@@ -1076,24 +782,24 @@ function fallbackCopy(text){
   var ta = document.createElement('textarea');
   ta.value = text;
   ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-  document.body.appendChild(ta);
-  ta.select();
+  document.body.appendChild(ta); ta.select();
   try{ document.execCommand('copy'); }catch(e){}
   document.body.removeChild(ta);
 }
 
-/* ============ 启动 ============ */
-(function startup(){
+/* ---------- 启动 ---------- */
+(function(){
   var q = new URLSearchParams(location.search);
-  var subj = (q.get('subject') === 'history') ? 'history' : 'physics';
+  var subj = q.get('subject') === 'history' ? 'history' : 'physics';
   var sc = parseInt(q.get('score'), 10);
   state.subject = subj;
-  if(isNaN(sc)) sc = (subjectInfo(subj).control != null) ? subjectInfo(subj).control : 600;
+  if(isNaN(sc)) sc = (subj === 'history') ? 550 : 600;   /* 默认给一个满额的中间档 */
   state.score = sc;
   $('score-input').value = sc;
-  renderTabs();
+  renderTop();
   showScore(sc);
 })();
+
 })();
 </script>
 </body>
