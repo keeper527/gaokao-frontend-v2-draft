@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端重设计 V2 · 四版方案对比</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--brand:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:26px 16px 60px}
+.kicker{font-size:12.5px;letter-spacing:.08em;color:var(--brand);font-weight:800}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--ink2);font-size:15px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pcard .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;padding:1px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8}
+.pcard h2{font-size:19px;margin:0;line-height:1.3}
+.pcard p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.pcard .fit{font-size:12.5px;color:var(--muted)}
+.pcard a.open{margin-top:8px;display:inline-block;align-self:flex-start;background:#0f172a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:9px}
+.pcard.rec{border-color:#93c5fd;box-shadow:0 0 0 2px #dbeafe inset}
+h2.sec{font-size:20px;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8fafc;font-size:12.5px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.sc{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sc b{font-size:15px}
+.recbox{margin-top:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;color:#1e3a8a}
+.recbox b{font-weight:800}
+.notes{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (max-width:720px){ .grid{grid-template-columns:1fr} table{display:block;overflow-x:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">河北普通类本科批 · 96 志愿方案 · 前端重设计 V2</div>
+  <h1>四版前端方案原型 · 横向对比</h1>
+  <p class="lead">按 2026-12-15 的要求：先出 4 版不同方案，用真实数据做原型，比较后再定稿开发。下面每一版都是<b>单文件静态网页</b>（可离线打开），数据来自 2026 官方交付件（物理 600 分档 / 历史 515 分档，各 96 条）。</p>
+
+  <div class="grid">
+    <div class="pcard rec">
+      <span class="tag">推荐 · V1</span>
+      <h2>一页结论 · 大字卡</h2>
+      <p>打开先看到「分数 + 位次 + 一句话结论 + 冲稳保分布」，往下是一层一层的卡片，每张卡把填报代号放到最大、限制条款点开看原文。</p>
+      <p class="fit">适合：家长手机看、第一次接触这套方案的人</p>
+      <a class="open" href="v1.html">打开 V1 原型 →</a>
+    </div>
+    <div class="pcard">
+      <span class="tag">V2</span>
+      <h2>对照填报工作台</h2>
+      <p>桌面表格视图：96 行一屏看十几行，代号大字等宽、搜索 + 分层筛选 + 「只看有硬性限制」，每行可勾「已录入」，右侧抽屉看条款原文，可打印。</p>
+      <p class="fit">适合：坐在电脑前，对着省考试院系统逐条录入</p>
+      <a class="open" href="v2.html">打开 V2 原型 →</a>
+    </div>
+    <div class="pcard">
+      <span class="tag">V3</span>
+      <h2>三步向导</h2>
+      <p>① 填分数 → ② 看结论和分布 → ③ 按层看志愿卡片，可「加入备选」，底部随时查看备选清单并复制全部代号。</p>
+      <p class="fit">适合：手机上一步步走，不一次被 96 条淹没</p>
+      <a class="open" href="v3.html">打开 V3 原型 →</a>
+    </div>
+    <div class="pcard">
+      <span class="tag">V4</span>
+      <h2>纸张版 · 可打印清单</h2>
+      <p>按 A4 排版：封面（考生信息 + 图例 + 核对清单）+ 每页 26 行的志愿表（重复表头）+ 附表（点名本专业的限制原文），黑白可印，一键打印 / 存 PDF。</p>
+      <p class="fit">适合：打印出来带去填报点、和家里人一起讨论</p>
+      <a class="open" href="v4.html">打开 V4 原型 →</a>
+    </div>
+  </div>
+
+  <h2 class="sec">统一维度打分（5 = 最好）</h2>
+  <table>
+    <thead><tr><th>维度</th><th>V1 一页结论</th><th>V2 填报工作台</th><th>V3 三步向导</th><th>V4 纸张版</th></tr></thead>
+    <tbody>
+      <tr><td>家长 3 秒看懂</td><td class="sc"><b>5</b> 结论最先入眼</td><td class="sc">3</td><td class="sc">4</td><td class="sc">4</td></tr>
+      <tr><td>非技术可读（术语翻译）</td><td class="sc"><b>5</b></td><td class="sc">3</td><td class="sc">4</td><td class="sc">4</td></tr>
+      <tr><td>手机可用</td><td class="sc"><b>5</b></td><td class="sc">3</td><td class="sc"><b>5</b></td><td class="sc">2</td></tr>
+      <tr><td>与现有数据一致（不重算）</td><td class="sc">5</td><td class="sc">5</td><td class="sc">5</td><td class="sc">5</td></tr>
+      <tr><td>对照填报效率（录代号）</td><td class="sc">3</td><td class="sc"><b>5</b></td><td class="sc">4</td><td class="sc">4</td></tr>
+      <tr><td>离线 / 静态可用</td><td class="sc">5</td><td class="sc">5</td><td class="sc">5</td><td class="sc"><b>5</b> 还能打印</td></tr>
+      <tr><td>开发成本（越低越好）</td><td class="sc">中</td><td class="sc">高</td><td class="sc">中</td><td class="sc">中</td></tr>
+      <tr><td>合计（前 6 项）</td><td class="sc"><b>28</b></td><td class="sc">24</td><td class="sc">27</td><td class="sc">24</td></tr>
+    </tbody>
+  </table>
+
+  <div class="recbox">
+    <b>推荐定稿方向：以 V1「一页结论 · 大字卡」为骨架</b>，吸收两处最实用的能力：① V2 的「填报代号大字 + 已录入勾选进度」（对照录入时防漏）；② V3/V1 里的白话释义（冲稳保是什么、把握高/中/低是什么意思）。<br>
+    理由：站点第一读者是家长、多数在手机上看，V1 的首屏就是「你的分数能上什么」的结论，最符合 3 秒看懂；V1 的信息顺序与现有数据字段一一对应，不重算，开发只在展示层。<br>
+    暂不单独采用：V2 桌面表格在手机上体验一般，作为 V1 的「桌面打印 / 对照」模式保留；V3 导览感强但 96 条要多点几次才能看完；V4 适合打印，可作为 V1 的「打印版」样式而不是主界面。
+  </div>
+
+  <p class="notes">说明：四版原型里的数字（分数 / 位次 / 96 条 / 冲 26 稳 40 保 24 绝对保底 6 / 69 条硬性限制 / 2 条章程未覆盖 / 填报代号 / 参考位次）全部取自 2026 交付件，没有编造或重算；原型只内嵌物理 600 分与历史 515 分两档用于演示交互，正式站点 82 个分数档全部预生成。原型阶段尚未改动正式站点。</p>
+</div>
+</body>
+</html>
