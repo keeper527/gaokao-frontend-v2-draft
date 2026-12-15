@@ -260,6 +260,7 @@ body::after{
 .row-title .major{color:var(--acc1)}
 .row-sub{font-size:12.5px;color:var(--txt3);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
 .row-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row-meta .code-note{flex:0 0 100%;font-size:11.5px;line-height:1.45;color:var(--amber);margin-top:-2px}
 .code-btn{
   appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
   font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:.5px;
@@ -504,6 +505,18 @@ function parseLine(metaLine){
   var m = /(\d[\d,]*)\s*$/.exec(String(metaLine||''));
   return m ? parseInt(m[1].replace(/,/g,''),10) : null;
 }
+/* 填报代号可能带括注（如「1767 · 11/12（同名专业当年两条，按招生计划册选一）」）：
+   代号进按钮（等宽、可复制、只复制代号本体），括注单独一行小字，避免手机端撑破卡片。 */
+function splitCode(raw){
+  var s = String(raw == null ? '' : raw);
+  var i = s.indexOf('（');
+  if(i === -1) i = s.indexOf('(');
+  var main = i === -1 ? s : s.slice(0, i);
+  var note = i === -1 ? '' : s.slice(i);
+  var parts = main.split('·');
+  var txt = (parts[0]||'').trim() + (parts.length > 1 ? '·' + (parts[1]||'').trim() : '');
+  return {txt: txt, note: note};
+}
 
 if(!state.plan){
   $('list').innerHTML = '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">未找到数据：请确认同目录下存在 data.js（window.PLANS）</div>';
@@ -713,8 +726,8 @@ function renderList(info){
     var done = !!checkedSet[r.slot];
     var confCls = r.confidence === 'high' ? 'high' : r.confidence === 'medium' ? 'medium' : 'low';
     var confCn = r.confidence === 'high' ? '高' : r.confidence === 'medium' ? '中' : '低';
-    var codeParts = String(r.filling_code||'').split('·');
-    var codeTxt = (codeParts[0]||'').trim() + '·' + (codeParts[1]||'').trim();
+    var codeInfo = splitCode(r.filling_code);
+    var codeTxt = codeInfo.txt;
     html +=
     '<article class="glass row'+(open?' open':'')+(done?' done':'')+'" data-slot="'+r.slot+'" data-row>'+
       '<label class="chk" title="标记为已录入官方系统"><input type="checkbox" data-check data-slot="'+r.slot+'"'+(done?' checked':'')+' aria-label="已录入第'+r.slot+'条"></label>'+
@@ -728,11 +741,12 @@ function renderList(info){
         '</div>'+
       '</div>'+
       '<div class="row-meta">'+
-        '<button class="code-btn" data-copy title="点击复制填报代号">'+esc(codeTxt)+'<span class="cp">复制</span></button>'+
+        '<button class="code-btn" data-copy title="点击复制填报代号：'+esc(codeTxt)+'">'+esc(codeTxt)+'<span class="cp">复制</span></button>'+
         '<span class="tag '+esc(r.risk_layer)+'"><span class="d"></span>'+esc(LAYER_CN[r.risk_layer]||r.risk_layer)+'</span>'+
         rowFlagHtml(r.charter)+
         '<span class="conf '+confCls+'" title="置信度"><span class="d"></span>'+confCn+'</span>'+
         '<span class="chev">▾</span>'+
+        (codeInfo.note ? '<div class="code-note">⚠ '+esc(codeInfo.note)+'</div>' : '')+
       '</div>'+
       '<div class="row-detail">'+rowDetailHtml(r)+'</div>'+
     '</article>';
@@ -875,11 +889,12 @@ $('list').addEventListener('click', function(e){
     var r = null;
     planInfo(state.plan).rows.forEach(function(x){ if(String(x.slot)===String(slot)) r = x; });
     if(!r) return;
-    var txt = String(r.filling_code||'').replace(/\s+/g,'');
+    var cd = splitCode(r.filling_code);
+    var txt = cd.txt.replace(/\s+/g,'');
     var done = function(){
       copyBtn.classList.add('copied');
-      copyBtn.innerHTML = esc(r.filling_code) + '<span class="cp">已复制 ✓</span>';
-      setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.innerHTML = esc(r.filling_code) + '<span class="cp">复制</span>'; }, 1300);
+      copyBtn.innerHTML = esc(cd.txt) + '<span class="cp">已复制 ✓</span>';
+      setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.innerHTML = esc(cd.txt) + '<span class="cp">复制</span>'; }, 1300);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt); done(); });
