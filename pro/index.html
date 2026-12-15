@@ -106,6 +106,22 @@ body::after{
 .top-progress .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc1),var(--mint));transition:width .3s}
 .top-progress span{font-size:12.5px;color:var(--txt2)}
 .top-progress b{color:var(--txt);font-variant-numeric:tabular-nums}
+.score-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.score-form input{height:40px;width:132px;border-radius:10px;border:1px solid var(--border-strong);
+  background:rgba(255,255,255,.06);color:var(--txt);font-size:17px;font-weight:800;padding:0 12px;
+  font-variant-numeric:tabular-nums;outline:none}
+.score-form input::placeholder{font-weight:500;font-size:14px;color:var(--txt3)}
+.score-form input:focus{border-color:var(--acc1);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.score-form .btn{height:40px;padding:0 14px;font-size:14px}
+.band-note{margin:10px 2px 0;font-size:13px;color:var(--txt2);line-height:1.6}
+.band-note b{color:var(--acc1)}
+.band-warn{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-radius:14px;
+  padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.7;color:var(--txt)}
+@media (max-width:640px){
+  .score-form{width:100%}
+  .score-form input{flex:1 1 96px;width:auto;min-width:96px}
+  .topbar-inner{flex-wrap:wrap;row-gap:8px}
+}
 
 /* ============ 英雄区 ============ */
 .hero{position:relative;padding:44px 0 10px}
@@ -409,7 +425,11 @@ body::after{
       <span class="logo">冀</span>
       <span>河北高考志愿<small>本科批 · 96 平行志愿 · 无调剂</small></span>
     </div>
-    <div class="seg" id="plan-tabs" role="tablist" aria-label="分数档切换"></div>
+    <form class="score-form" id="score-form" autocomplete="off">
+      <span class="seg" id="subj-tabs" role="tablist" aria-label="科类"></span>
+      <input id="score-input" type="number" inputmode="numeric" min="0" max="750" step="1" placeholder="输入你的分数" aria-label="高考分数">
+      <button class="btn primary" type="submit">看我的 96 条</button>
+    </form>
     <div class="top-progress" id="top-progress">
       <span>已录 <b id="tp-n">0</b>/<b id="tp-total">96</b></span>
       <span class="bar"><i id="tp-bar" style="width:0%"></i></span>
@@ -435,6 +455,7 @@ body::after{
       <div class="glass score-card" id="score-card"></div>
       <div class="glass side-card" id="side-card"></div>
     </div>
+    <div class="band-note" id="band-note"></div>
     <div class="glass dist" id="dist-card"></div>
   </section>
 
@@ -474,23 +495,69 @@ body::after{
 
 <noscript><div style="padding:40px;text-align:center;font-size:16px">本页面需要启用 JavaScript 才能显示志愿清单。</div></noscript>
 
-<script src="data.js"></script>
+<script src="bands.js"></script>
 <script>
 (function(){
 'use strict';
 
-/* ============ 数据读取 ============ */
-var PLANS = window.PLANS || {};
-var META = window.PLANS_META || {};
-var PLAN_IDS = Object.keys(PLANS);
+/* ============ 数据读取：按分数取档 + 按需加载 ============ */
+/* 全部 91 个分数档（物理 443–682 / 历史 483–652，5 分一档）都在官方站点上，
+   这里只加载用户分数命中的那一档（bands.js 里的窗口表 + 一次 fetch）。 */
+var B = window.__BANDS__ || {};
+var BYS = B.by_subject || {};
+var BANDS = B.bands || {};
+var FEED = (new URLSearchParams(location.search).get('feed')) || 'https://keeper527.github.io/gaokao-hebei-site/data/';
+var PLANS = {};            /* 已加载的档（缓存） */
+var META = {};             /* 每档的 meta（分数/位次/本科线） */
 var $ = function(id){ return document.getElementById(id); };
 var state = {
-  plan: PLAN_IDS[0] || null,
+  plan: null,
+  subject: 'physics',
+  score: null,           /* 用户输入的分数 */
   layer: 'all',
   q: '',
   open: {},          /* slot -> true（展开） */
   allOpen: false
 };
+
+function bandOf(subject, score){
+  var s = BYS[subject];
+  if(!s) return null;
+  var ranges = s.ranges || [];
+  for(var i = 0; i < ranges.length; i++){
+    if(score >= ranges[i][0] && score <= ranges[i][1]){
+      return {id: ranges[i][2], lo: ranges[i][0], hi: ranges[i][1]};
+    }
+  }
+  return null;
+}
+function subjectInfo(subject){ return BYS[subject] || {}; }
+function metaFor(id){
+  var b = BANDS[id] || {};
+  var subj = b.subject || (id.charAt(0) === 'P' ? 'physics' : 'history');
+  var s = BYS[subj] || {};
+  return {
+    id: id, score: b.score, lo: b.lo, hi: b.hi,
+    subject_cn: b.subject_cn || s.subject_cn || '',
+    line: s.control != null ? s.control : null,
+    label: (b.subject_cn || s.subject_cn || '') + ' ' + b.score + ' 分',
+    rank: null
+  };
+}
+function ensurePlan(id){
+  if(PLANS[id]) return Promise.resolve(PLANS[id]);
+  return fetch(FEED + 'plan-' + id + '.json').then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
+    PLANS[id] = d;
+    var m = metaFor(id);
+    var sm = d.summary || {};
+    if(m.rank == null) m.rank = sm.rank;
+    META[id] = m;
+    return d;
+  });
+}
 
 function esc(s){
   return String(s == null ? '' : s)
@@ -518,8 +585,8 @@ function splitCode(raw){
   return {txt: txt, note: note};
 }
 
-if(!state.plan){
-  $('list').innerHTML = '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">未找到数据：请确认同目录下存在 data.js（window.PLANS）</div>';
+if(!BYS.physics && !BYS.history){
+  $('list').innerHTML = '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">未找到分数档数据（bands.js 未加载）</div>';
   return;
 }
 
@@ -572,19 +639,30 @@ var LAYER_ORDER = ['chong','wen','bao','absolute_bao'];
 var LAYER_CN = {chong:'冲', wen:'稳', bao:'保', absolute_bao:'绝对保底'};
 var LAYER_COLOR = {chong:'#fbbf24', wen:'#38bdf8', bao:'#4ade80', absolute_bao:'#10b981'};
 
-/* ============ 渲染：顶栏 tab ============ */
+/* ============ 渲染：科类 tab + 档位说明 ============ */
 function renderTabs(){
-  var html = PLAN_IDS.map(function(id){
-    var on = id === state.plan ? ' class="on"' : '';
-    return '<button role="tab" data-plan="'+esc(id)+'"'+on+' aria-selected="'+(id===state.plan)+'">'+esc(id)+'</button>';
+  var subs = [['physics','物理'],['history','历史']].filter(function(x){ return BYS[x[0]]; });
+  $('subj-tabs').innerHTML = subs.map(function(x){
+    var on = x[0] === state.subject ? ' class="on"' : '';
+    return '<button type="button" role="tab" data-subject="'+x[0]+'"'+on+' aria-selected="'+(x[0]===state.subject)+'">'+esc(x[1])+'</button>';
   }).join('');
-  $('plan-tabs').innerHTML = html;
+  var si = subjectInfo(state.subject);
+  var rng = (si.lo != null && si.hi != null) ? ('可查 ' + si.lo + '–' + si.hi + ' 分 · 每 5 分一档') : '';
+  var note = rng;
+  if(state.score != null && state.plan && META[state.plan]){
+    var m = META[state.plan];
+    note = '你输入 <b>' + esc(state.score) + '</b> 分 → 命中 <b>' + esc(m.label) + '档</b>（覆盖 ' + esc(m.lo) + '–' + esc(m.hi) +
+      ' 分），下面 96 条按该档生成 · ' + rng;
+  }
+  $('band-note').innerHTML = note;
 }
 
 /* ============ 渲染：英雄区 ============ */
 function renderHero(info){
   var m = info.meta, s = PLANS[info.id].summary || {};
-  var diff = (info.score != null && info.line != null) ? info.score - info.line : null;
+  var shown = (state.score != null) ? state.score : info.score;   /* 用户输入的分数 */
+  var bandNote = (shown !== info.score) ? ('按 ' + esc(info.score) + ' 分档生成') : '';
+  var diff = (shown != null && info.line != null) ? shown - info.line : null;
   var verdict, vcls = '';
   if(diff == null){
     verdict = '本科线信息未提供，请对照官方一分一段表'; vcls = ' class="bad"';
@@ -593,8 +671,8 @@ function renderHero(info){
   } else {
     verdict = '低于本科线 ' + Math.abs(diff) + ' 分 · 未达本科线'; vcls = ' class="bad"';
   }
-  var scoreHtml = '<div class="score-label">'+esc(info.subject||'')+' · '+esc(m.label||info.id)+'</div>' +
-    '<div class="score-big">' + (info.score != null ? esc(info.score) : '—') + '<span class="unit">分</span></div>' +
+  var scoreHtml = '<div class="score-label">'+esc(info.subject||'')+' · 你的分数'+(bandNote?'（'+bandNote+'）':'')+'</div>' +
+    '<div class="score-big">' + (shown != null ? esc(shown) : '—') + '<span class="unit">分</span></div>' +
     '<div class="verdict'+vcls+'"><span class="dot"></span>'+esc(verdict)+'</div>';
   $('score-card').innerHTML = scoreHtml;
 
@@ -608,8 +686,8 @@ function renderHero(info){
   if(info.algo) badges.push('<span class="ok-badge">算法 '+esc(info.algo)+'</span>');
 
   $('side-card').innerHTML =
-    '<div class="side-row"><span class="k">全省位次</span><span class="v mono">'+fmtRank(info.rank)+'<small>'+esc(s.rank_method==='score_to_cumulative_count'?'分数→累计人数':'')+'</small></span></div>' +
-    '<div class="side-row"><span class="k">本科线</span><span class="v mono">'+(info.line!=null?fmtRank(info.line):'—')+'<small>'+esc(m.line||'')+'</small></span></div>' +
+    '<div class="side-row"><span class="k">全省位次</span><span class="v mono">'+fmtRank(info.rank)+'<small>'+(info.score != null ? (esc(info.score) + ' 分位次') : (s.rank_method==='score_to_cumulative_count'?'分数→累计人数':''))+'</small></span></div>' +
+    '<div class="side-row"><span class="k">本科线</span><span class="v mono">'+(info.line!=null?fmtRank(info.line):'—')+'<small>2026 本科线</small></span></div>' +
     '<div class="side-row"><span class="k">志愿总数</span><span class="v mono">'+(info.rows.length)+'<small>条</small></span></div>' +
     '<div class="ok-badges">'+badges.join('')+'</div>';
 }
@@ -644,7 +722,7 @@ function renderDist(info){
 function renderQuick(info){
   var ch = info.chCounts;
   var hard = ch.n_hard_rows != null ? ch.n_hard_rows : 0;
-  var uncovered = info.uncoveredSlots.length ? info.uncoveredSlots.join('、') : '无';
+  var uncovered = info.uncoveredSlots.length ? ('第 ' + info.uncoveredSlots.slice(0, 6).join('、') + (info.uncoveredSlots.length > 6 ? ' 等' : '') + ' 条') : '无';
   $('quick').innerHTML =
     '<div class="glass q"><span class="k">章程有硬性限制</span><span class="v">'+(ch.n_hard_rows!=null?ch.n_hard_rows:'—')+'<small>条</small></span><span class="s">共 '+(ch.n_rules!=null?ch.n_rules:'—')+' 条不重复条款</span></div>'+
     '<div class="glass q"><span class="k">章程已核·无硬限</span><span class="v">'+(ch.n_no_hard_rows!=null?ch.n_no_hard_rows:'—')+'<small>条</small></span><span class="s">已核对、未抽到硬性限制原文</span></div>'+
@@ -810,8 +888,74 @@ function renderDisclose(info){
     ' · 已录 <span id="pm-n">0</span>/'+info.rows.length;
 }
 
+/* ============ 按分数取档 ============ */
+function setBusy(on){
+  $('list').innerHTML = on
+    ? '<div class="glass" style="padding:40px;text-align:center;color:var(--txt2)">正在读取这一档的 96 条清单…</div>'
+    : '';
+}
+function showBelow(score){
+  var si = subjectInfo(state.subject), ba = si.below_admission || {};
+  var cn = si.subject_cn || '', line = si.control != null ? si.control : ba.line;
+  var gap = (line != null) ? (line - score) : null;
+  state.plan = null;
+  $('band-note').innerHTML = '';
+  $('score-card').innerHTML =
+    '<div class="score-label">' + esc(cn) + ' · 你输入的分数</div>' +
+    '<div class="score-big">' + esc(score) + '<span class="unit">分</span></div>' +
+    '<div class="verdict bad"><span class="dot"></span>低于 2026 本科线 ' + esc(line) + ' 分' +
+      (gap != null ? '（差 ' + esc(gap) + ' 分）' : '') + ' · 普通类本科没有可填的志愿</div>';
+  $('side-card').innerHTML =
+    '<div class="side-row"><span class="k">本科线</span><span class="v mono">' + fmtRank(line) + '<small>2026 ' + esc(cn) + '</small></span></div>' +
+    '<div class="side-row"><span class="k">普通类可填</span><span class="v mono">' + esc(ba.general_rows != null ? ba.general_rows : 0) + '<small>条</small></span></div>' +
+    '<div class="side-row"><span class="k">特殊类型</span><span class="v mono">' + esc(ba.special_rows != null ? ba.special_rows : 0) + '<small>条</small></span></div>';
+  $('dist-card').innerHTML =
+    '<div class="band-warn"><b>这一档没有可生成的志愿方案。</b><br>' +
+    '2026 年' + esc(cn) + '本科线 ' + esc(line) + ' 分，' + esc(ba.year || 2026) + ' 年普通类本科批最低投档就在线下——' +
+    '线下只有 <b>' + esc(ba.special_rows != null ? ba.special_rows : 0) + '</b> 条特殊类型（' + esc(ba.kinds_cn || '八协计划、预科班') + '），且有身份资格要求。<br>' +
+    '所以这里不给你「基本必滑」的 96 条。建议：① 先查自己是否符合' + esc(ba.kinds_cn || '特殊类型') + '的报考资格；② 考虑专科批或复读。</div>';
+  $('quick').innerHTML = '';
+  $('controls').style.display = 'none';
+  $('list-title').textContent = '没有可报的本科志愿';
+  $('list-hint').textContent = '';
+  $('list').innerHTML = '';
+  $('disclose').innerHTML = '';
+  $('disclose').style.display = 'none';
+}
+function showScore(score){
+  var subj = state.subject, si = subjectInfo(subj);
+  var cn = si.subject_cn || '';
+  if(si.lo != null && score < si.lo){ showBelow(score); return; }
+  var band = bandOf(subj, score);
+  var extra = '';
+  if(!band){
+    // 高于最高档：用最高档，并说明
+    var top = subj === 'physics' ? 'P680' : 'H650';
+    band = {id: top, lo: si.hi - 4, hi: si.hi};
+    extra = '（你的分数高于最高档 ' + si.hi + ' 分，按最高档 ' + si.hi + ' 分清单展示）';
+  }
+  state.score = score;
+  state.plan = band.id;
+  state.layer = 'all'; state.q = ''; state.open = {}; state.allOpen = false;
+  if($('q')) $('q').value = '';
+  $('controls').style.display = '';
+  $('disclose').style.display = '';
+  setBusy(true);
+  ensurePlan(band.id).then(function(){
+    render();
+    $('band-note').innerHTML += extra;
+    if(/P600|H515/.test(band.id) && extra === ''){ /* noop */ }
+  }).catch(function(err){
+    $('list').innerHTML = '<div class="band-warn">读不到这一档的数据（' + esc(err && err.message) + '）。<br>' +
+      '请确认网络可用，或稍后重试；也可以直接打开正式站点：' +
+      '<a href="https://keeper527.github.io/gaokao-hebei-site/" target="_blank" rel="noopener">keeper527.github.io/gaokao-hebei-site</a></div>';
+    $('controls').style.display = 'none';
+  });
+}
+
 /* ============ 主渲染 ============ */
 function render(){
+  if(!state.plan || !PLANS[state.plan]) return;
   var info = planInfo(state.plan);
   renderTabs(); renderHero(info); renderDist(info); renderQuick(info); renderChips(info); renderList(info); renderDisclose(info);
   var pm = $('pm-n'); if(pm) pm.textContent = loadChecked(state.plan).length;
@@ -820,14 +964,20 @@ function render(){
 }
 
 /* ============ 事件 ============ */
-$('plan-tabs').addEventListener('click', function(e){
-  var b = e.target.closest('button[data-plan]');
-  if(!b || b.dataset.plan === state.plan) return;
-  state.plan = b.dataset.plan;
-  state.open = {}; state.allOpen = false; state.q = ''; state.layer = 'all';
-  $('q').value = '';
-  render();
-  window.scrollTo({top:0, behavior:'smooth'});
+$('subj-tabs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-subject]');
+  if(!b || b.dataset.subject === state.subject) return;
+  state.subject = b.dataset.subject;
+  var si = subjectInfo(state.subject);
+  var sc = (state.score != null) ? state.score : (si.control != null ? si.control : (si.lo || 500));
+  $('score-input').value = sc;
+  showScore(sc);
+});
+$('score-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = parseInt($('score-input').value, 10);
+  if(isNaN(v) || v < 0 || v > 750){ $('score-input').focus(); return; }
+  showScore(v);
 });
 
 $('layer-chips').addEventListener('click', function(e){
@@ -933,7 +1083,17 @@ function fallbackCopy(text){
 }
 
 /* ============ 启动 ============ */
-render();
+(function startup(){
+  var q = new URLSearchParams(location.search);
+  var subj = (q.get('subject') === 'history') ? 'history' : 'physics';
+  var sc = parseInt(q.get('score'), 10);
+  state.subject = subj;
+  if(isNaN(sc)) sc = (subjectInfo(subj).control != null) ? subjectInfo(subj).control : 600;
+  state.score = sc;
+  $('score-input').value = sc;
+  renderTabs();
+  showScore(sc);
+})();
 })();
 </script>
 </body>
